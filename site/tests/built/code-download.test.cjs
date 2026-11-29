@@ -11,7 +11,7 @@ test("built immediate-download route verifies Basic BotID and serializes real Fi
   const violations = [], events = [], warnings = [], transportFailures = [];
   const settings = {
     NODE_ENV: "production", VERCEL_ENV: "production", DOWNLOAD_CAPTURE_ENABLED: "true",
-    CODE_DOWNLOAD_ORIGIN: "https://duckterm.utsava.xyz", GCP_PROJECT_ID: "test-downloads",
+    CODE_DOWNLOAD_ORIGIN: "https://duckterm.dev", GCP_PROJECT_ID: "test-downloads",
     GCP_PROJECT_NUMBER: "123456789012", GCP_SERVICE_ACCOUNT_EMAIL: "downloads@test-downloads.iam.gserviceaccount.com",
     GCP_WORKLOAD_IDENTITY_POOL_ID: "duckterm-vercel", GCP_WORKLOAD_IDENTITY_POOL_PROVIDER_ID: "production",
     GCP_FIRESTORE_DATABASE: "duckterm-downloads", CODE_DOWNLOAD_RATE_SECRET: "synthetic-test-secret-never-production",
@@ -58,7 +58,7 @@ test("built immediate-download route verifies Basic BotID and serializes real Fi
   patch(console, "warn", (...args) => warnings.push(args));
 
   const token = Buffer.from("{}").toString("base64url") + "." + Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url") + ".synthetic";
-  const apiURL = "https://duckterm.utsava.xyz/api/code-download";
+  const apiURL = "https://duckterm.dev/api/code-download";
   let context;
   globalThis[Symbol.for("@vercel/request-context")] = { get: () => context };
   // A concrete permission failure is non-retryable in the real REST SDK.
@@ -86,7 +86,7 @@ test("built immediate-download route verifies Basic BotID and serializes real Fi
       assert.equal(body.method, "POST");
       assert.equal(body.vercelOidcToken, token);
       assert.equal(new Headers(options.headers).get("x-vercel-oidc-token"), token);
-      assert.equal(new Map(body.headers).get("host"), "duckterm.utsava.xyz");
+      assert.equal(new Map(body.headers).get("host"), "duckterm.dev");
       assert.equal(new Map(body.headers).get("x-is-human"), "synthetic-challenge");
     } catch (error) { transportFailures.push(error.message); throw error; }
     if (broken === "bot") throw unavailable;
@@ -188,12 +188,12 @@ test("built immediate-download route verifies Basic BotID and serializes real Fi
   const post = (email, edition = "code", edgeHeaders = {}) => {
     requestStarted = Date.now();
     context = {
-      headers: { host: "duckterm.utsava.xyz", "x-is-human": "synthetic-challenge", "x-vercel-oidc-token": token, ...edgeHeaders },
+      headers: { host: "duckterm.dev", "x-is-human": "synthetic-challenge", "x-vercel-oidc-token": token, ...edgeHeaders },
       url: apiURL,
       mutateResponseHeadersBeforeFlush: callback => callback(new Headers()),
     };
     return route.routeModule.userland.POST(new Request(apiURL, {
-      method: "POST", headers: { origin: "https://duckterm.utsava.xyz", "sec-fetch-site": "same-origin", "content-type": "application/json", "x-vercel-forwarded-for": "192.0.2.10" },
+      method: "POST", headers: { origin: "https://duckterm.dev", "sec-fetch-site": "same-origin", "content-type": "application/json", "x-vercel-forwarded-for": "192.0.2.10" },
       body: JSON.stringify({ email, edition, website: "" }),
     }));
   };

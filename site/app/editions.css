@@ -28,13 +28,11 @@
 .ed-nav-links { display: flex; gap: 28px; align-items: center; font-size: 13px; letter-spacing: 0; color: var(--ed-muted); }
 .ed-top { padding-top: 20px; }
 .ed-edition-heading { font-size: 12px; color: var(--ed-muted); margin-bottom: 12px; }
-.ed-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: none; }
+.ed-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: none; }
 .ed-selector button { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 0; border-radius: 5px; background: #1b1c19; box-shadow: inset 0 0 0 1px #30312c; color: var(--ed-muted); padding: 22px 24px; cursor: pointer; transition: background .15s ease, color .15s ease; }
 .ed-selector button:hover { color: var(--ed-fg); background: #23241e; }
 .ed-selector button[aria-selected=true] { color: var(--ed-fg); background: rgba(var(--ed-tab-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--ed-tab-rgb), .35); }
-#tab-lite { --ed-tab-rgb: 235,198,101; }
-#tab-code { --ed-tab-rgb: 235,198,101; }
-#tab-full { --ed-tab-rgb: 235,198,101; }
+.ed-selector button { --ed-tab-rgb: 235,198,101; }
 .ed-tab-name { display: flex; align-items: center; gap: 9px; font-size: 24px; line-height: 1.2; letter-spacing: -.5px; }
 .ed-selector button[aria-selected=true] .ed-tab-name::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgb(var(--ed-tab-rgb)); }
 .ed-tab-purpose { font-size: 12px; color: var(--ed-muted); letter-spacing: 0; }
@@ -142,9 +140,6 @@
   .ed-top { padding-top: 24px; }
   .ed-selector { gap: 4px; }
   .ed-selector button { padding: 13px 12px; }
-  #tab-lite { --ed-tab-rgb: 235,198,101; }
-#tab-code { --ed-tab-rgb: 235,198,101; }
-#tab-full { --ed-tab-rgb: 235,198,101; }
 .ed-tab-name { font-size: 19px; }
   .ed-tab-purpose { font-size: 11px; }
   .ed-edition-panel { display: block; min-height: 0; padding: 38px 0 42px; }
@@ -309,3 +304,7 @@
 /* Private review: existing layout with crisp action edges. */
 .ed-selector button, .ed-primary { border-radius: 0; }
 .ed-download-result { margin-top: 12px; border-radius: 0; }
+.ed-scope { list-style: none; max-width: 475px; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--ed-line); }
+.ed-scope li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--ed-line); font-size: 13px; color: var(--ed-fg); }
+.ed-scope [data-state] { color: var(--ed-muted); }
+.ed-scope [data-state=Coming], .ed-cell-text { color: var(--ed-accent); }
