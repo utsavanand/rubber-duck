@@ -5,13 +5,13 @@ const title = "Download privacy — DuckTerm";
 const description = "How DuckTerm handles download requests and abuse-prevention data.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/download-privacy" },
-  openGraph: { title, description, type: "website", url: "https://duckterm.utsava.xyz/download-privacy", siteName: "DuckTerm" },
+  openGraph: { title, description, type: "website", url: "https://duckterm.dev/download-privacy", siteName: "DuckTerm" },
   twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Page() {
   return <DownloadPolicyPage title="Download privacy">
-    <p className="policy-intro">DuckTerm’s download form is operated by Utsav. It shows public DuckTerm Code and DuckTerm Full download links on this website. This policy covers the website’s download form, not the desktop apps.</p>
+    <p className="policy-intro">DuckTerm’s download form is operated by Utsav. It shows the public DuckWorks download link on this website. This policy covers the website’s download form, not the desktop apps.</p>
     <h2>What we collect</h2>
     <p>When a request passes validation and abuse checks, we store the email address you enter, the edition you select, and the request time in Google Cloud Firestore. We use these records to keep a record of download requests and prevent abuse. We do not use them for a newsletter.</p>
     <p>We check email syntax and the mail domain using DNS. These checks do not verify that you own the address. The form does not create an account, send email, or request access to your Google account, inbox, or contacts.</p>

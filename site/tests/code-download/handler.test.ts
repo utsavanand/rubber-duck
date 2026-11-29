@@ -5,7 +5,7 @@ import { DownloadStageError, type DownloadFailureEvent } from "../../lib/code-do
 import { Timestamp, type Firestore } from "@google-cloud/firestore";
 import { createRateLimiter } from "../../lib/code-download/rate-limit.ts";
 
-const ORIGIN = "https://duckterm.utsava.xyz";
+const ORIGIN = "https://duckterm.dev";
 const EMAIL = "Ada+Code@gmail.com";
 const PRIVATE_ERROR = `PRIVATE_API_KEY for ${EMAIL} https://private.invalid/?token=PRIVATE_TOKEN`;
 const HUMAN = { isHuman: true, isBot: false, bypassed: false };

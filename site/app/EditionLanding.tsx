@@ -7,22 +7,28 @@ import DownloadForm from "./CodeDownloadForm";
 import DownloadPolicyLinks from "./DownloadPolicyLinks";
 import "./editions.css";
 
-type EditionId = "lite" | "code" | "full";
-type Edition = { id: EditionId; name: string; short: string; purpose: string; lead: string; description: string; scope: string; availability: string; bars: [string, string][] };
+type EditionId = "duckterm" | "duckworks";
+type Edition = { id: EditionId; name: string; purpose: string; lead: string; description: string };
 const editions: Edition[] = [
-  { id: "lite", name: "DuckTerm Lite", short: "Lite", purpose: "Sessions", lead: "Run coding agents side by side.", description: "Organize sessions in folders and workstreams. Use terminal layouts, Shell, Messages, session status, and supported forks with your installed coding agents.", scope: "Desktop", availability: "Public download", bars: [["Work", "Terminal / Shell / Messages"], ["Organize", "Folders / Workstreams"], ["Branch out", "Native forks / Custom commands"]] },
-  { id: "code", name: "DuckTerm Code", short: "Code", purpose: "Code review", lead: "Review files, changes, and pull requests.", description: "Lite’s session tools, plus files, Git, checkpoints, handoff, and the PR review platform.", scope: "Desktop", availability: "Public download", bars: [["Inspect", "File explorer / Editing / Git"], ["Continue", "Checkpoints / Context / Handoff"], ["Review", "PR review platform"]] },
-  { id: "full", name: "DuckTerm Full", short: "Full", purpose: "Agent fleet", lead: "Monitor agents across local and remote workspaces.", description: "Everything in Code, including PR review, plus Oracle, remote workspace management, and Artifacts.", scope: "Desktop", availability: "Public download", bars: [["See", "Oracle"], ["Run", "Remote workspaces"], ["Keep", "Artifacts"]] },
+  { id: "duckterm", name: "DuckTerm", purpose: "Agents and code review", lead: "Run coding agents side by side, and review what they change.", description: "Organize sessions in folders and workstreams. Use terminal layouts, Shell, Messages, session status and supported forks with your installed coding agents. Read files and Git changes, keep checkpoints, hand work off, and review pull requests." },
+  { id: "duckworks", name: "DuckWorks", purpose: "Agent fleet", lead: "Run and monitor agents across local and remote workspaces.", description: "Everything in DuckTerm, plus Oracle and remote workspace management. Autopilot, flows with approval steps and your own model key are being switched on in stages." },
 ];
+const duckworksScope = [["Oracle", "Included"], ["Remote workspaces", "Included"], ["Autopilot", "Coming"], ["Teams and flows with approval steps", "Coming"], ["Your own model key and cloud", "Coming"]];
 const rows = [
-  { name: "Files, Git, checkpoints & handoff", cells: ["no", "yes", "yes"] },
-  { name: "Inbox, folder chats & connectors", cells: ["no", "yes", "yes"] },
-  { name: "PR review platform", cells: ["no", "yes", "yes"] },
-  { name: "Oracle, remote workspaces & Artifacts", cells: ["no", "no", "yes"] },
+  { name: "Inbox, checkpoints, handoff & Artifacts", cells: ["yes", "yes"] },
+  { name: "Files & Git changes", cells: ["yes", "yes"] },
+  { name: "Folder chats & connectors", cells: ["yes", "yes"] },
+  { name: "PR review platform", cells: ["yes", "yes"] },
+  { name: "Oracle", cells: ["no", "yes"] },
+  { name: "Remote workspaces", cells: ["no", "yes"] },
+  { name: "Autopilot, teams & flows", cells: ["no", "Coming"] },
+  { name: "Your own model key & cloud", cells: ["no", "Coming"] },
 ];
+// Links shared before the move from Lite, Code and Full still open the edition that now holds those features.
+const formerEditions: Record<string, EditionId> = { lite: "duckterm", code: "duckterm", full: "duckworks" };
 
-// The release process validates this alias with every bundled Mac release.
-const liteDownload = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTerm-Lite-macos-arm64.zip";
+// Until the two-edition release publishes its own asset, the Code build is the one with every DuckTerm feature.
+const ducktermDownload = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTerm-Code-macos-arm64.zip";
 const installationGuide = "https://github.com/utsavanand/duckterm#install";
 
 function Mark({ value }: { value: string }) {
@@ -32,10 +38,10 @@ function Mark({ value }: { value: string }) {
 }
 
 export default function EditionLanding() {
-  const [selected, setSelected] = useState<EditionId>("lite");
+  const [selected, setSelected] = useState<EditionId>("duckterm");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => {
-    const read = () => { const id = window.location.hash.slice(1); if (editions.some(item => item.id === id)) setSelected(id as EditionId); };
+    const read = () => { const hash = window.location.hash.slice(1); const id = formerEditions[hash] ?? hash; if (editions.some(item => item.id === id)) setSelected(id as EditionId); };
     read(); window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
@@ -52,7 +58,7 @@ export default function EditionLanding() {
   return <div className="ed-page">
     <a className="ed-skip" href="#edition-content">Skip to edition details</a>
     <header className="ed-nav ed-width">
-      <div className="ed-brand-group"><a href="#lite" className="ed-brand" aria-label="DuckTerm home" onClick={event => { event.preventDefault(); choose("lite"); window.scrollTo({top:0}); }}><img src="/duckmark.svg" alt="" width="25" height="25"/>DuckTerm</a><a className="ed-maker" href="https://utsava.xyz">Made by Utsav</a></div>
+      <div className="ed-brand-group"><a href="#duckterm" className="ed-brand" aria-label="DuckTerm home" onClick={event => { event.preventDefault(); choose("duckterm"); window.scrollTo({top:0}); }}><img src="/duckmark.svg" alt="" width="25" height="25"/>DuckTerm</a><a className="ed-maker" href="https://utsava.xyz">Made by Utsav</a></div>
       <div className="ed-nav-links"><a href="#compare">Compare</a><a href="#ducky">Ducky<span className="ed-nav-detail"> for iPhone</span></a><a href="https://github.com/utsavanand/duckterm#readme">Docs</a><a href="https://github.com/utsavanand/duckterm">GitHub</a></div>
     </header>
     <main>
@@ -60,22 +66,23 @@ export default function EditionLanding() {
         <p className="ed-motto">Your software factory, on Open Stack, <span>with autonomy on a dial.</span></p>
         <div className="ed-edition-heading">Desktop editions</div>
         <div className="ed-selector" role="tablist" aria-label="Choose a desktop edition">
-          {editions.map((item, index) => <button key={item.id} ref={el => { tabs.current[index] = el; }} type="button" id={`tab-${item.id}`} role="tab" aria-selected={selected === item.id} aria-controls={`panel-${item.id}`} tabIndex={selected === item.id ? 0 : -1} onClick={() => choose(item.id)} onKeyDown={event => keydown(event, index)}><span className="ed-tab-name">{item.short}</span><span className="ed-tab-purpose">{item.purpose}</span></button>)}
+          {editions.map((item, index) => <button key={item.id} ref={el => { tabs.current[index] = el; }} type="button" id={`tab-${item.id}`} role="tab" aria-selected={selected === item.id} aria-controls={`panel-${item.id}`} tabIndex={selected === item.id ? 0 : -1} onClick={() => choose(item.id)} onKeyDown={event => keydown(event, index)}><span className="ed-tab-name">{item.name}</span><span className="ed-tab-purpose">{item.purpose}</span></button>)}
         </div>
         <div id="edition-content" tabIndex={-1}>
           {editions.map(item => <div key={item.id} id={`panel-${item.id}`} role="tabpanel" aria-labelledby={`tab-${item.id}`} hidden={selected !== item.id} className="ed-edition-panel">
             <div className="ed-intro">
-              <p className="ed-kicker">{item.scope} <span>/</span> {item.purpose}</p>
+              <p className="ed-kicker">Desktop <span>/</span> {item.purpose}</p>
               <h1>{item.name}</h1>
               <p className="ed-lead">{item.lead}</p>
               <p className="ed-description">{item.description}</p>
               <div className="ed-action-area">
-                {item.id === "lite" ? <>
-                  <a className="ed-primary" href={liteDownload} aria-describedby="lite-download-note">Download for Mac</a>
-                  <p id="lite-download-note" className="ed-availability">macOS 13+ · Apple silicon<br/>Download, unzip, open. <a href="#install">Installation steps</a></p>
-                </> : <DownloadForm edition={item.id}/>}
+                {item.id === "duckterm" ? <>
+                  <a className="ed-primary" href={ducktermDownload} aria-describedby="duckterm-download-note">Download for Mac</a>
+                  <p id="duckterm-download-note" className="ed-availability">macOS 13+ · Apple silicon<br/>Download, unzip, open. <a href="#install">Installation steps</a></p>
+                </> : <DownloadForm edition="full"/>}
               </div>
-              {item.id !== "lite" && <p className="ed-ai-note">By default, AI analysis uses your installed coding harness, such as Claude Code or Codex, and its existing login. Responses may take a little longer.</p>}
+              <p className="ed-ai-note">By default, AI analysis uses your installed coding harness, such as Claude Code or Codex, and its existing login. Responses may take a little longer.</p>
+              {item.id === "duckworks" && <ul className="ed-scope">{duckworksScope.map(([name, state]) => <li key={name}><span>{name}</span><span data-state={state}>{state}</span></li>)}</ul>}
             </div>
             <DuckScene/>
           </div>)}
@@ -92,35 +99,35 @@ export default function EditionLanding() {
       </section>
       <section className="ed-width ed-comparison" id="compare" aria-labelledby="compare-title">
         <div className="ed-section-head"><h2 id="compare-title">Compare desktop editions</h2></div>
-        <div className="ed-foundation"><p>In every desktop edition</p><div><span>Terminal, Shell &amp; Messages</span><span>Folders &amp; workstreams</span><span>Installed harnesses &amp; custom commands</span><span>Supported session forks / Status</span></div></div>
+        <div className="ed-foundation"><p>In both editions</p><div><span>Terminal, Shell &amp; Messages</span><span>Folders &amp; workstreams</span><span>Installed harnesses &amp; custom commands</span><span>Supported session forks / Status</span></div></div>
         <div className="ed-table-wrap">
-          <table className="ed-table"><caption className="ed-sr">Additional features available in Lite, Code and Full. A checkmark means included; a dash means not included.</caption>
+          <table className="ed-table"><caption className="ed-sr">Features in DuckTerm and DuckWorks. A checkmark means included; a dash means not included.</caption>
             <colgroup><col className="ed-feature-col"/>{editions.map(item => <col key={item.id} className={selected === item.id ? "ed-col-selected" : ""}/>)}</colgroup>
-            <thead><tr><th scope="col">Capabilities</th>{editions.map(item => <th scope="col" key={item.id} data-selected={selected === item.id}><button type="button" onClick={() => { choose(item.id); const content = document.getElementById("edition-content"); content?.focus({preventScroll:true}); content?.scrollIntoView({block:"start"}); }}>{item.short}<span className="ed-sr"> edition details</span></button></th>)}</tr></thead>
+            <thead><tr><th scope="col">Capabilities</th>{editions.map(item => <th scope="col" key={item.id} data-selected={selected === item.id}><button type="button" onClick={() => { choose(item.id); const content = document.getElementById("edition-content"); content?.focus({preventScroll:true}); content?.scrollIntoView({block:"start"}); }}>{item.name}<span className="ed-sr"> edition details</span></button></th>)}</tr></thead>
             <tbody>{rows.map(row => <tr key={row.name}><th scope="row">{row.name}</th>{row.cells.map((value,index) => <td key={index}><Mark value={value}/></td>)}</tr>)}</tbody>
           </table>
         </div>
-        <div className="ed-compare-notes"><p><strong>Code / Full</strong> PR review is included in Code and Full.</p></div>
+        <div className="ed-compare-notes"><p>“Coming” means built and not yet switched on in public downloads.</p></div>
       </section>
       <section className="ed-width ed-companion" id="ducky" aria-labelledby="ducky-title">
         <div className="ed-companion-identity">
           <svg className="ed-phone" width="56" height="82" viewBox="0 0 56 82" fill="none" aria-hidden="true"><rect x="7" y="3" width="42" height="76" rx="9" stroke="currentColor" strokeWidth="2"/><path d="M23 10h10M22 72h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><path d="m20 40 6 6 11-13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           <div><p className="ed-kicker">iPhone companion</p><h2 id="ducky-title">Ducky</h2><p className="ed-availability">Invite-only · not yet available</p></div>
         </div>
-        <div className="ed-companion-copy"><p>Check your agents from your iPhone.</p><p>Browse folders and check observed agent status while the app is open.</p><p className="ed-companion-note">Read-only, with foreground refresh and stale or offline status identified. No background push notifications, replies, or terminal control.</p></div>
+        <div className="ed-companion-copy"><p>Check your agents from your iPhone.</p><p>Browse folders and check observed agent status while the app is open.</p><p className="ed-companion-note">Read-only, with foreground refresh and stale or offline status identified. No background push notifications, replies, or terminal control. Works with both editions.</p></div>
       </section>
       <section className="ed-width ed-tools" aria-label="Supported coding tools"><p>BRING YOUR TOOLS</p><div><span>Claude Code</span><span>Codex</span><span>Copilot</span><span>OpenCode</span><span>Custom commands</span></div></section>
       <section className="ed-width ed-release ed-install" id="install" aria-labelledby="release-title">
-        <div className="ed-section-head"><h2 id="release-title">Install DuckTerm Lite</h2><a href={installationGuide} className="ed-text-link">Full installation guide</a></div>
+        <div className="ed-section-head"><h2 id="release-title">Install DuckTerm</h2><a href={installationGuide} className="ed-text-link">Full installation guide</a></div>
         <p>For Apple Silicon Macs running macOS 13+. Everything needed to run DuckTerm is included. Install and sign in to the coding agents you want to use separately.</p>
         <ol className="ed-install-steps">
-          <li><h3>Download</h3><p><a href={liteDownload}>Get DuckTerm Lite for Mac</a>. Signed and notarized for macOS.</p></li>
-          <li><h3>Add to Applications</h3><p>Unzip the download and move <strong>DuckTerm Lite.app</strong> to your Applications folder.</p></li>
-          <li><h3>Open and start a session</h3><p>Open DuckTerm Lite, choose <strong>New → New session</strong>, and select an installed coding agent and your project.</p><p>Git is needed for Git workstreams.</p></li>
+          <li><h3>Download</h3><p><a href={ducktermDownload}>Get DuckTerm for Mac</a>. Signed and notarized for macOS.</p></li>
+          <li><h3>Add to Applications</h3><p>Unzip the download and move <strong>DuckTerm.app</strong> to your Applications folder.</p></li>
+          <li><h3>Open and start a session</h3><p>Open DuckTerm, choose <strong>New → New session</strong>, and select an installed coding agent and your project.</p><p>Git is needed for Git workstreams.</p></li>
         </ol>
       </section>
     </main>
-    <footer className="ed-width ed-footer"><a href="#lite" className="ed-brand" onClick={event => { event.preventDefault(); choose("lite"); window.scrollTo({top:0}); }}><img src="/duckmark.svg" alt="" width="22" height="22"/>DuckTerm</a><p className="policy-footer-copy">Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a><br/>Becomes MIT after two years.<DownloadPolicyLinks/></p></footer>
+    <footer className="ed-width ed-footer"><a href="#duckterm" className="ed-brand" onClick={event => { event.preventDefault(); choose("duckterm"); window.scrollTo({top:0}); }}><img src="/duckmark.svg" alt="" width="22" height="22"/>DuckTerm</a><p className="policy-footer-copy">Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a><br/>Becomes MIT after two years.<DownloadPolicyLinks/></p></footer>
     <DemoPlayback/>
   </div>;
 }

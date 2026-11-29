@@ -1,5 +1,5 @@
 export function readDownloadOrigin(env: Record<string, string | undefined>): string | null {
-  if (env.CODE_DOWNLOAD_ORIGIN === undefined || env.CODE_DOWNLOAD_ORIGIN === "https://duckterm.utsava.xyz") return "https://duckterm.utsava.xyz";
+  if (env.CODE_DOWNLOAD_ORIGIN === undefined || env.CODE_DOWNLOAD_ORIGIN === "https://duckterm.dev") return "https://duckterm.dev";
   if (env.CODE_DOWNLOAD_ORIGIN === "deployment" && env.VERCEL_ENV === "production") {
     const hostname = env.VERCEL_URL;
     if (hostname && hostname.trim() === hostname && /^rubber-duck-[a-z0-9]{9}-utsavs-projects-b9d729c7\.vercel\.app$/.test(hostname)) return `https://${hostname}`;
