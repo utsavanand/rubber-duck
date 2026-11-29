@@ -11,7 +11,7 @@ type EditionId = "duckterm" | "duckworks";
 type Edition = { id: EditionId; name: string; purpose: string; lead: string; description: string };
 const editions: Edition[] = [
   { id: "duckterm", name: "DuckTerm", purpose: "Agents and code review", lead: "Run coding agents side by side, and review what they change.", description: "Organize sessions in folders and workstreams. Use terminal layouts, Shell, Messages, session status and supported forks with your installed coding agents. Read files and Git changes, keep checkpoints, hand work off, and review pull requests." },
-  { id: "duckworks", name: "Duckworks", purpose: "Agent fleet", lead: "Run and monitor agents across local and remote workspaces.", description: "Everything in DuckTerm, plus Oracle and remote workspace management. Autopilot, flows with approval steps and your own model key are being switched on in stages." },
+  { id: "duckworks", name: "DuckWorks", purpose: "Agent fleet", lead: "Run and monitor agents across local and remote workspaces.", description: "Everything in DuckTerm, plus Oracle and remote workspace management. Autopilot, flows with approval steps and your own model key are being switched on in stages." },
 ];
 const duckworksScope = [["Oracle", "Included"], ["Remote workspaces", "Included"], ["Autopilot", "Coming"], ["Teams and flows with approval steps", "Coming"], ["Your own model key and cloud", "Coming"]];
 const rows = [
@@ -101,7 +101,7 @@ export default function EditionLanding() {
         <div className="ed-section-head"><h2 id="compare-title">Compare desktop editions</h2></div>
         <div className="ed-foundation"><p>In both editions</p><div><span>Terminal, Shell &amp; Messages</span><span>Folders &amp; workstreams</span><span>Installed harnesses &amp; custom commands</span><span>Supported session forks / Status</span></div></div>
         <div className="ed-table-wrap">
-          <table className="ed-table"><caption className="ed-sr">Features in DuckTerm and Duckworks. A checkmark means included; a dash means not included.</caption>
+          <table className="ed-table"><caption className="ed-sr">Features in DuckTerm and DuckWorks. A checkmark means included; a dash means not included.</caption>
             <colgroup><col className="ed-feature-col"/>{editions.map(item => <col key={item.id} className={selected === item.id ? "ed-col-selected" : ""}/>)}</colgroup>
             <thead><tr><th scope="col">Capabilities</th>{editions.map(item => <th scope="col" key={item.id} data-selected={selected === item.id}><button type="button" onClick={() => { choose(item.id); const content = document.getElementById("edition-content"); content?.focus({preventScroll:true}); content?.scrollIntoView({block:"start"}); }}>{item.name}<span className="ed-sr"> edition details</span></button></th>)}</tr></thead>
             <tbody>{rows.map(row => <tr key={row.name}><th scope="row">{row.name}</th>{row.cells.map((value,index) => <td key={index}><Mark value={value}/></td>)}</tr>)}</tbody>

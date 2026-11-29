@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <DownloadPolicyPage title="Download terms">
-    <p className="policy-intro">These terms cover DuckTerm’s free download form, operated by Utsav. It shows the public Duckworks download link on this website. These terms do not replace the desktop software’s license.</p>
+    <p className="policy-intro">These terms cover DuckTerm’s free download form, operated by Utsav. It shows the public DuckWorks download link on this website. These terms do not replace the desktop software’s license.</p>
     <h2>Requesting a link</h2>
     <p>Submit your own email address, or one you have permission to use, and select an edition. A valid request shows a download link here. No email is sent and nothing downloads until you select the download button.</p>
     <p>The form does not verify ownership of an email address, create an account, grant private access, or subscribe you to a newsletter. You do not need to connect a Google account.</p>
