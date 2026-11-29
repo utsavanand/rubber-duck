@@ -10,7 +10,7 @@ import "./editions.css";
 type EditionId = "duckterm" | "duckworks";
 type Edition = { id: EditionId; name: string; purpose: string; lead: string; description: string };
 const editions: Edition[] = [
-  { id: "duckterm", name: "DuckTerm", purpose: "Sessions and code review", lead: "Run coding agents side by side, and review what they change.", description: "Organize sessions in folders and workstreams. Use terminal layouts, Shell, Messages, session status and supported forks with your installed coding agents. Read files and Git changes, keep checkpoints, hand work off, and review pull requests." },
+  { id: "duckterm", name: "DuckTerm", purpose: "Agents and code review", lead: "Run coding agents side by side, and review what they change.", description: "Organize sessions in folders and workstreams. Use terminal layouts, Shell, Messages, session status and supported forks with your installed coding agents. Read files and Git changes, keep checkpoints, hand work off, and review pull requests." },
   { id: "duckworks", name: "Duckworks", purpose: "Agent fleet", lead: "Run and monitor agents across local and remote workspaces.", description: "Everything in DuckTerm, plus Oracle and remote workspace management. Autopilot, flows with approval steps and your own model key are being switched on in stages." },
 ];
 const duckworksScope = [["Oracle", "Included"], ["Remote workspaces", "Included"], ["Autopilot", "Coming"], ["Teams and flows with approval steps", "Coming"], ["Your own model key and cloud", "Coming"]];
