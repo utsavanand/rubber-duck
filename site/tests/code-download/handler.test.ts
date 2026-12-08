@@ -10,8 +10,8 @@ const EMAIL = "Ada+Code@gmail.com";
 const PRIVATE_ERROR = `PRIVATE_API_KEY for ${EMAIL} https://private.invalid/?token=PRIVATE_TOKEN`;
 const HUMAN = { isHuman: true, isBot: false, bypassed: false };
 const URLS = {
-  code: "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTerm-Code-macos-arm64.zip",
-  full: "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTerm-Full-macos-arm64.zip",
+  code: "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip",
+  full: "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip",
 };
 type BotResult = Awaited<ReturnType<CodeDownloadDependencies["verifyBot"]>>;
 

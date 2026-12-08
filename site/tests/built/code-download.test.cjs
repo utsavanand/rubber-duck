@@ -202,7 +202,7 @@ test("built immediate-download route verifies Basic BotID and serializes real Fi
     assert.equal(response.headers.get("cache-control"), "no-store");
     assert.deepEqual(await response.json(), {
       ok: true, edition,
-      url: `https://github.com/utsavanand/duckterm/releases/latest/download/DuckTerm-${edition === "code" ? "Code" : "Full"}-macos-arm64.zip`,
+      url: "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip",
       message: "Your download is ready.",
     });
   };
@@ -225,7 +225,7 @@ test("built immediate-download route verifies Basic BotID and serializes real Fi
     assert.equal(events.some(event => ["quota-write", "dns", "record"].includes(event)), false);
     assert.equal(warnings.some(args => args[0] === "code_download_failure"), false);
   });
-  await t.test("Full returns only the fixed Full URL and records its distinct edition", async () => {
+  await t.test("Full returns the same fixed URL and records its distinct edition", async () => {
     events.length = 0;
     await ready(await post("secondfixture@gmail.com", "full"), "full");
     assert.equal(captures.size, 2);

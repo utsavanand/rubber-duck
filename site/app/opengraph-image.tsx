@@ -5,7 +5,7 @@
 // the dark background.
 import { ImageResponse } from "next/og";
 
-export const alt = "DuckTerm — One place for your coding agents";
+export const alt = "DuckTeams — One place for your coding agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,7 +50,7 @@ export default function Image() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={DUCK} width={120} height={120} alt="" />
         <span style={{ fontSize: 56, fontWeight: 700, color: "#f5f5f5" }}>
-          DuckTerm
+          DuckTeams
         </span>
       </div>
       <div

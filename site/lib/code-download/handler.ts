@@ -108,8 +108,8 @@ export function createCodeDownloadHandler(config: CodeDownloadConfig, dependenci
       if (!body || typeof body !== "object" || Array.isArray(body)) return failure(400, "This request is invalid.");
       const fields = body as Record<string, unknown>;
       if (Object.keys(fields).some(key => key !== "email" && key !== "website" && key !== "edition") || (fields.website !== undefined && fields.website !== "")) return failure(400, "This request is invalid.");
-      // Preserve the original Code form contract while allowing an explicit
-      // Full selection. The allowlist also rejects objects/prototype keys.
+      // The first form sent no edition. The allowlist also rejects
+      // objects/prototype keys.
       const download = publicDownload(fields.edition === undefined ? "code" : fields.edition);
       if (!download) return failure(400, "This request is invalid.");
       const email = validateEmail(fields.email);
