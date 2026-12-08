@@ -1,19 +1,20 @@
 import { validateEmail } from "./email.ts";
-import type { MailboxResult } from "./mailbox.ts";
-import { publicDownload, type DownloadEdition } from "./download-link.ts";
-import { reportDownloadFailure, type DownloadFailureReporter, type DownloadFailureStage } from "./diagnostics.ts";
+import { reportStageFailure, type FailureReporter, type FailureStage } from "./diagnostics.ts";
 
-export type CodeDownloadConfig = { allowedOrigin: string; timeoutMs?: number };
-export type CodeDownloadDependencies = {
+export type SubscriptionSource = "app" | "site";
+export type SubscriptionConfig = { allowedOrigin: string; timeoutMs?: number };
+export type SubscriptionDependencies = {
   rateLimit(request: Request, normalizedEmail: string): Promise<{ allowed: boolean; retryAfterSeconds?: number }>;
-  lookupMailbox(domain: string): Promise<MailboxResult>;
   verifyBot(): Promise<{ isHuman: boolean; isBot: boolean; bypassed: boolean; isVerifiedBot?: boolean }>;
-  recordDownload(details: { email: string; edition: DownloadEdition }): Promise<void>;
-  reportFailure?: DownloadFailureReporter;
+  subscribe(details: { email: string; source: SubscriptionSource; appVersion?: string }): Promise<void>;
+  unsubscribe(email: string): Promise<void>;
+  reportFailure?: FailureReporter;
 };
 
 const MAX_BODY_BYTES = 4096;
-const UNAVAILABLE = "This request is unavailable. You can download from GitHub releases.";
+const UNAVAILABLE = "This request is unavailable. Try again later.";
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const APP_VERSION = /^\d{1,4}\.\d{1,4}\.\d{1,6}$/;
 function json(status: number, body: object, extraHeaders: Record<string, string> = {}): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extraHeaders } });
 }
@@ -87,7 +88,14 @@ async function readBody(request: Request, deadline: number, signal: AbortSignal)
 
 // Import this Node-only core from the API route. Infrastructure adapters own
 // trusted IP extraction, persistent limits, provider calls and timeouts.
-export function createCodeDownloadHandler(config: CodeDownloadConfig, dependencies: CodeDownloadDependencies): (request: Request) => Promise<Response> {
+//
+// Two callers share the route. The DuckTeams app posts from its local server
+// and sends no Origin header; the site's signup field is a same-origin browser
+// request and must also pass BotID. A cross-site browser always sends its own
+// Origin on a POST, so it matches neither. The app path has only rate limits,
+// which is why every accepted request gets the same body: the response never
+// says whether an address was already subscribed.
+export function createSubscriptionHandler(config: SubscriptionConfig, dependencies: SubscriptionDependencies): (request: Request) => Promise<Response> {
   return async request => {
     const duration = Number.isFinite(config.timeoutMs) ? Math.max(1, Math.min(24000, config.timeoutMs!)) : 24000;
     const deadline = Date.now() + duration;
@@ -98,8 +106,10 @@ export function createCodeDownloadHandler(config: CodeDownloadConfig, dependenci
     try {
       if (request.method !== "POST") return failure(405, "Use POST for this request.", { Allow: "POST" });
       const origin = configuredOrigin(config?.allowedOrigin);
-      if (!origin || !dependencies || ["verifyBot", "rateLimit", "lookupMailbox", "recordDownload"].some(key => typeof dependencies[key as keyof CodeDownloadDependencies] !== "function")) return unavailable();
-      if (request.headers.get("origin") !== origin || new URL(request.url).origin !== origin || request.headers.get("sec-fetch-site") !== "same-origin") return failure(403, "This request is not allowed.");
+      if (!origin || !dependencies || ["verifyBot", "rateLimit", "subscribe", "unsubscribe"].some(key => typeof dependencies[key as keyof SubscriptionDependencies] !== "function")) return unavailable();
+      const requestOrigin = request.headers.get("origin"), fetchSite = request.headers.get("sec-fetch-site");
+      const source: SubscriptionSource = requestOrigin === null && fetchSite === null ? "app" : "site";
+      if (source === "site" && (requestOrigin !== origin || new URL(request.url).origin !== origin || fetchSite !== "same-origin")) return failure(403, "This request is not allowed.");
       if (request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase() !== "application/json" || ![null, "identity"].includes(request.headers.get("content-encoding"))) return failure(415, "Send this request as JSON.");
 
       let body: unknown;
@@ -107,45 +117,35 @@ export function createCodeDownloadHandler(config: CodeDownloadConfig, dependenci
       catch (error) { return failure(error instanceof BodyError ? error.status : 400, error instanceof BodyError && error.status === 413 ? "This request is too large." : "This request is invalid."); }
       if (!body || typeof body !== "object" || Array.isArray(body)) return failure(400, "This request is invalid.");
       const fields = body as Record<string, unknown>;
-      if (Object.keys(fields).some(key => key !== "email" && key !== "website" && key !== "edition") || (fields.website !== undefined && fields.website !== "")) return failure(400, "This request is invalid.");
-      // The first form sent no edition. The allowlist also rejects
-      // objects/prototype keys.
-      const download = publicDownload(fields.edition === undefined ? "code" : fields.edition);
-      if (!download) return failure(400, "This request is invalid.");
+      // The app names its version; the page has none to give.
+      const expected = source === "app" ? ["app_version", "email", "request_id", "subscribe"] : ["email", "request_id", "subscribe"];
+      if (Object.keys(fields).sort().join() !== expected.join() || typeof fields.subscribe !== "boolean" ||
+          typeof fields.request_id !== "string" || !UUID_V4.test(fields.request_id) ||
+          (source === "app" && (typeof fields.app_version !== "string" || !APP_VERSION.test(fields.app_version)))) return failure(400, "This request is invalid.");
       const email = validateEmail(fields.email);
       if (!email.valid) return failure(400, "Enter a valid email address.");
 
-      const ready = () => json(200, { ok: true, edition: download.edition, url: download.url, message: "Your download is ready." });
-      let stage: DownloadFailureStage = "bot";
+      let stage: FailureStage = "bot";
       try {
-        // BotID protects recording, not these already-public download URLs.
-        // Never reserve quota or contact DNS/Firestore for an unverified bot.
-        const verification = await run(() => dependencies.verifyBot());
-        if (verification?.isHuman !== true || verification.isBot !== false || verification.bypassed !== false || verification.isVerifiedBot === true) return ready();
+        if (source === "site") {
+          // Never reserve quota or contact Firestore for an unverified browser.
+          const verification = await run(() => dependencies.verifyBot());
+          if (verification?.isHuman !== true || verification.isBot !== false || verification.bypassed !== false || verification.isVerifiedBot === true) return json(200, { ok: true });
+        }
         stage = "rate_limit";
         const limit = await run(() => dependencies.rateLimit(request, email.email));
-        if (!limit || typeof limit.allowed !== "boolean") {
-          reportDownloadFailure(stage, undefined, dependencies.reportFailure);
-          return ready();
-        }
-        // Keep per-address, subnet and global capture caps without allowing a
-        // filled quota to prevent anyone downloading the selected edition.
-        if (!limit.allowed) return ready();
-        stage = "mailbox";
-        const mailbox = await run(() => dependencies.lookupMailbox(email.domain));
-        if (mailbox?.status === "invalid") return failure(400, "Enter a valid email address.");
-        if (mailbox?.status !== "valid") {
-          reportDownloadFailure(stage, undefined, dependencies.reportFailure);
-          return ready();
+        if (limit?.allowed !== true) {
+          const wait = limit?.allowed === false && Number.isSafeInteger(limit.retryAfterSeconds) && limit.retryAfterSeconds! > 0 ? limit.retryAfterSeconds! : 3600;
+          return failure(429, "Too many requests. Try again later.", { "Retry-After": String(wait) });
         }
         stage = "record";
-        await run(() => dependencies.recordDownload({ email: email.email, edition: download.edition }));
-        return ready();
+        await run(() => fields.subscribe ? dependencies.subscribe({ email: email.email, source, ...(source === "app" ? { appVersion: fields.app_version as string } : {}) }) : dependencies.unsubscribe(email.email));
+        return json(200, { ok: true });
       } catch (error) {
-        // The public response never includes a submitted address, a provider
-        // exception or whether it was saved. Gmail is not part of this flow.
-        reportDownloadFailure(stage, error, dependencies.reportFailure);
-        return ready();
+        // The public response never includes a submitted address or a provider
+        // exception. A 503 tells the app to retry later with the same request.
+        reportStageFailure(stage, error, dependencies.reportFailure);
+        return unavailable();
       }
     } finally { controller.abort(); clearTimeout(timer); }
   };

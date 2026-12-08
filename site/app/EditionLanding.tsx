@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import DemoPlayback from "./DemoPlayback";
 import DuckScene from "./DuckScene";
 import DownloadPolicyLinks from "./DownloadPolicyLinks";
+import UpdatesSignup from "./UpdatesSignup";
 import "./editions.css";
 
 type EditionId = "duckteams" | "duckworks";
@@ -123,6 +124,11 @@ export default function EditionLanding() {
           <li><h3>Open and start a session</h3><p>Open DuckTeams, choose <strong>New → New session</strong>, and select an installed coding agent and your project.</p><p>Git is needed for Git workstreams.</p></li>
           <li><h3>Turn on DuckWorks, if you want it</h3><p>Open Settings and choose <strong>Get DuckWorks</strong>. Your sessions stay as they are.</p></li>
         </ol>
+      </section>
+      <section className="ed-width ed-release ed-install" id="updates" aria-labelledby="updates-title">
+        <div className="ed-section-head"><h2 id="updates-title">Get update emails</h2></div>
+        <p>Optional. Downloading and using DuckTeams never needs an email address.</p>
+        <UpdatesSignup/>
       </section>
     </main>
     <footer className="ed-width ed-footer"><a href="#duckteams" className="ed-brand" onClick={event => { event.preventDefault(); choose("duckteams"); window.scrollTo({top:0}); }}><img src="/duckmark.svg" alt="" width="22" height="22"/>DuckTeams</a><p className="policy-footer-copy">Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a><br/>Becomes MIT after two years.<DownloadPolicyLinks/></p></footer>

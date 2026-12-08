@@ -1,4 +1,4 @@
-export function readDownloadOrigin(env: Record<string, string | undefined>): string | null {
+export function readSiteOrigin(env: Record<string, string | undefined>): string | null {
   if (env.CODE_DOWNLOAD_ORIGIN === undefined || env.CODE_DOWNLOAD_ORIGIN === "https://duckterm.dev") return "https://duckterm.dev";
   if (env.CODE_DOWNLOAD_ORIGIN === "deployment" && env.VERCEL_ENV === "production") {
     const hostname = env.VERCEL_URL;
@@ -7,12 +7,12 @@ export function readDownloadOrigin(env: Record<string, string | undefined>): str
   return null;
 }
 
-export function readDownloadConfig(env: Record<string, string | undefined>) {
-  // Capturing addresses is separately enabled. The parked mail flag and Gmail
+export function readSubscriptionConfig(env: Record<string, string | undefined>) {
+  // Collecting subscriptions has its own switch. The parked mail flag and Gmail
   // credentials are deliberately absent from this production code path.
-  if (env.VERCEL_ENV !== "production" || env.DOWNLOAD_CAPTURE_ENABLED !== "true") return null;
+  if (env.VERCEL_ENV !== "production" || env.UPDATES_SUBSCRIPTION_ENABLED !== "true") return null;
   const fields = {
-    origin: readDownloadOrigin(env),
+    origin: readSiteOrigin(env),
     projectId: env.GCP_PROJECT_ID,
     projectNumber: env.GCP_PROJECT_NUMBER,
     serviceAccount: env.GCP_SERVICE_ACCOUNT_EMAIL,
@@ -31,4 +31,4 @@ export function readDownloadConfig(env: Record<string, string | undefined>) {
   return config;
 }
 
-export type DownloadConfig = NonNullable<ReturnType<typeof readDownloadConfig>>;
+export type SubscriptionConfig = NonNullable<ReturnType<typeof readSubscriptionConfig>>;
