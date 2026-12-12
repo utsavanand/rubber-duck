@@ -1,5 +1,5 @@
-import MockLanding from "./MockLanding";
+import MockD from "./MockD";
 
 export default function Home() {
-  return <MockLanding variant="a"/>;
+  return <MockD/>;
 }

@@ -9,7 +9,7 @@ import "./editions.css";
 import "./quiet.css";
 import "./mocks.css";
 
-export type Variant = "a" | "b" | "c";
+export type Variant = "a" | "b" | "c" | "d";
 type EditionId = "duckteams" | "duckworks";
 
 const download = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip";
@@ -104,13 +104,17 @@ function VariantC({ onOpen }: { onOpen: () => void }) {
   </>;
 }
 
+export function MockBar({ variant }: { variant: Variant }) {
+  return <nav className="m-mockbar" aria-label="Mock options">Mock {(["a", "b", "c", "d"] as const).map(v => <a key={v} href={`/mock/${v}`} aria-current={v === variant ? "page" : undefined}>{v.toUpperCase()}</a>)}</nav>;
+}
+
 export default function MockLanding({ variant }: { variant: Variant }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const openPanel = () => setOpen(true);
   // duckterm.dev/#action opens the panel, so the walkthrough can be linked to.
   useEffect(() => { if (window.location.hash === "#action") setOpen(true); }, []);
-  const Body = { a: VariantA, b: VariantB, c: VariantC }[variant];
+  const Body = { a: VariantA, b: VariantB, c: VariantC, d: VariantA }[variant];
 
   return <div className={`ed-page q-page m-${variant}`}>
     <a className="ed-skip" href="#main">Skip to content</a>
@@ -133,6 +137,6 @@ export default function MockLanding({ variant }: { variant: Variant }) {
     </main>
     <footer className="q-width q-footer"><span>Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a></span><DownloadPolicyLinks/></footer>
     <InAction open={open} onClose={close}/>
-    <nav className="m-mockbar" aria-label="Mock options">Mock {(["a", "b", "c"] as const).map(v => <a key={v} href={`/mock/${v}`} aria-current={v === variant ? "page" : undefined}>{v.toUpperCase()}</a>)}</nav>
+    <MockBar variant={variant}/>
   </div>;
 }
