@@ -19,3 +19,12 @@
   .mp-plans { grid-template-columns: 1fr; }
   .mp-plans > section + section { border-left: 0; border-top: 1px solid var(--ed-line); }
 }
+.mp-controls { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.mp-controls .mp-period { margin: 0; }
+.mp-tabs { display: flex; border: 1px solid var(--ed-line); }
+.mp-tabs button { display: grid; gap: 2px; text-align: left; padding: 10px 18px; background: none; border: 0; border-top: 2px solid transparent; color: var(--ed-muted); font-size: 16px; cursor: pointer; }
+.mp-tabs button + button { border-left: 1px solid var(--ed-line); }
+.mp-tabs button[aria-selected=true] { background: var(--ed-raise); color: var(--ed-fg); border-top-color: var(--ed-fg); }
+.mp-tabs .q-label { font-size: 10px; }
+.mp-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mp-cta-row .q-label { text-transform: none; letter-spacing: .02em; }
