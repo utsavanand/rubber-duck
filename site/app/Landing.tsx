@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import DownloadPolicyLinks from "./DownloadPolicyLinks";
 import DuckScene from "./DuckScene";
-import { MockBar } from "./MockLanding";
 import UpdatesSignup from "./UpdatesSignup";
 import "./editions.css";
 import "./quiet.css";
-import "./mocks.css";
+import "./landing.css";
 
 const download = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip";
 const guide = "https://github.com/utsavanand/duckterm#install";
@@ -31,7 +30,7 @@ const compare = [
 ] as const;
 const pages = ["Home", ...chapters.map(chapter => chapter.title), "Details"];
 
-export default function MockD() {
+export default function Landing() {
   const [current, setCurrent] = useState(0);
   const clips = useRef<(HTMLVideoElement | null)[]>([]);
 
@@ -106,6 +105,5 @@ export default function MockD() {
       </section>
     </main>
     <nav className="md-pager" aria-label="Pages">{pages.map((name, index) => <button key={name} type="button" aria-label={name} aria-current={current === index ? "true" : undefined} onClick={() => go(index)}/>)}</nav>
-    <MockBar variant="d"/>
   </div>;
 }

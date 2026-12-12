@@ -4,7 +4,7 @@ import { useState } from "react";
 import DownloadPolicyLinks from "../DownloadPolicyLinks";
 import "../editions.css";
 import "../quiet.css";
-import "../mocks.css";
+import "../landing.css";
 import "./pricing.css";
 
 type EditionId = "duckteams" | "duckworks";
@@ -25,7 +25,7 @@ const editions: Record<EditionId, { name: string; purpose: string; free: string[
   },
 };
 
-export default function PricingMock() {
+export default function Pricing() {
   const [edition, setEdition] = useState<EditionId>("duckteams");
   const [period, setPeriod] = useState<"month" | "week">("month");
   const item = editions[edition];
@@ -58,7 +58,7 @@ export default function PricingMock() {
           <div className="mp-cta-row"><a className="ed-primary mp-cta" href={download}>Download for Mac</a><span className="q-label">Then subscribe in Settings</span></div>
         </section>
       </div>
-      <p className="q-label mp-mock">Mock · prices, hours and the free/paid split are proposals for the owner to decide; the paid plan has no name yet</p>
+      <p className="q-label mp-mock">Prices are not final</p>
     </main>
     <footer className="q-width q-footer"><span>Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a></span><DownloadPolicyLinks/></footer>
   </div>;
