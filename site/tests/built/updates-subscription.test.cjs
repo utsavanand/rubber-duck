@@ -11,7 +11,7 @@ test("built updates-subscription route verifies Basic BotID for the site and ser
   const violations = [], events = [], warnings = [], transportFailures = [];
   const settings = {
     NODE_ENV: "production", VERCEL_ENV: "production", UPDATES_SUBSCRIPTION_ENABLED: "true",
-    CODE_DOWNLOAD_ORIGIN: "https://duckterm.dev", GCP_PROJECT_ID: "test-downloads",
+    CODE_DOWNLOAD_ORIGIN: "https://duckteams.utsava.dev", GCP_PROJECT_ID: "test-downloads",
     GCP_PROJECT_NUMBER: "123456789012", GCP_SERVICE_ACCOUNT_EMAIL: "downloads@test-downloads.iam.gserviceaccount.com",
     GCP_WORKLOAD_IDENTITY_POOL_ID: "duckterm-vercel", GCP_WORKLOAD_IDENTITY_POOL_PROVIDER_ID: "production",
     GCP_FIRESTORE_DATABASE: "duckterm-downloads", CODE_DOWNLOAD_RATE_SECRET: "synthetic-test-secret-never-production",
@@ -58,7 +58,7 @@ test("built updates-subscription route verifies Basic BotID for the site and ser
   patch(console, "warn", (...args) => warnings.push(args));
 
   const token = Buffer.from("{}").toString("base64url") + "." + Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url") + ".synthetic";
-  const apiURL = "https://duckterm.dev/api/updates-subscription";
+  const apiURL = "https://duckteams.utsava.dev/api/updates-subscription";
   let context;
   globalThis[Symbol.for("@vercel/request-context")] = { get: () => context };
   // A concrete permission failure is non-retryable in the real REST SDK.
@@ -78,7 +78,7 @@ test("built updates-subscription route verifies Basic BotID for the site and ser
       assert.equal(body.method, "POST");
       assert.equal(body.vercelOidcToken, token);
       assert.equal(new Headers(options.headers).get("x-vercel-oidc-token"), token);
-      assert.equal(new Map(body.headers).get("host"), "duckterm.dev");
+      assert.equal(new Map(body.headers).get("host"), "duckteams.utsava.dev");
       assert.equal(new Map(body.headers).get("x-is-human"), "synthetic-challenge");
     } catch (error) { transportFailures.push(error.message); throw error; }
     if (broken === "bot") throw unavailable;
@@ -187,13 +187,13 @@ test("built updates-subscription route verifies Basic BotID for the site and ser
     requestStarted = Date.now();
     const site = caller === "site";
     context = {
-      headers: { host: "duckterm.dev", ...(site ? { "x-is-human": "synthetic-challenge" } : {}), "x-vercel-oidc-token": token, ...edgeHeaders },
+      headers: { host: "duckteams.utsava.dev", ...(site ? { "x-is-human": "synthetic-challenge" } : {}), "x-vercel-oidc-token": token, ...edgeHeaders },
       url: apiURL,
       mutateResponseHeadersBeforeFlush: callback => callback(new Headers()),
     };
     return route.routeModule.userland.POST(new Request(apiURL, {
       method: "POST",
-      headers: { ...(site ? { origin: "https://duckterm.dev", "sec-fetch-site": "same-origin" } : {}), "content-type": "application/json", "x-vercel-forwarded-for": site ? "192.0.2.10" : "192.0.2.20" },
+      headers: { ...(site ? { origin: "https://duckteams.utsava.dev", "sec-fetch-site": "same-origin" } : {}), "content-type": "application/json", "x-vercel-forwarded-for": site ? "192.0.2.10" : "192.0.2.20" },
       body: JSON.stringify({ email, subscribe, request_id: ID, ...(site ? {} : { app_version: "0.4.230" }) }),
     }));
   };

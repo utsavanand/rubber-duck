@@ -62,7 +62,7 @@ class FakeFirestore {
 }
 
 function request(ip: string | null = "192.0.2.10", other: Record<string, string> = {}): Request {
-  return new Request("https://duckterm.dev/api/updates-subscription", { headers: { ...(ip === null ? {} : { "x-vercel-forwarded-for": ip }), ...other } });
+  return new Request("https://duckteams.utsava.dev/api/updates-subscription", { headers: { ...(ip === null ? {} : { "x-vercel-forwarded-for": ip }), ...other } });
 }
 function fixture() {
   const database = new FakeFirestore();
