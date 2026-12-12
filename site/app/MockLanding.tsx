@@ -112,7 +112,7 @@ export default function MockLanding({ variant }: { variant: Variant }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const openPanel = () => setOpen(true);
-  // duckterm.dev/#action opens the panel, so the walkthrough can be linked to.
+  // /#action opens the panel, so the walkthrough can be linked to.
   useEffect(() => { if (window.location.hash === "#action") setOpen(true); }, []);
   const Body = { a: VariantA, b: VariantB, c: VariantC, d: VariantA }[variant];
 
