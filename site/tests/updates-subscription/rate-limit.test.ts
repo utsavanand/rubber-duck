@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { test } from "node:test";
-import { DownloadStageError } from "../../lib/code-download/diagnostics.ts";
+import { StageError } from "../../lib/updates-subscription/diagnostics.ts";
 import { Timestamp, type Firestore } from "@google-cloud/firestore";
-import { createRateLimiter } from "../../lib/code-download/rate-limit.ts";
+import { createRateLimiter } from "../../lib/updates-subscription/rate-limit.ts";
 
 const SECRET = "test-only-high-entropy-hmac-secret-32-bytes";
 const START = 1_800_000_000_000;
@@ -24,7 +24,7 @@ class FakeFirestore {
   fail: "read" | "commit" | null = null;
   private queue: Promise<void> = Promise.resolve();
   collection(name: string) {
-    assert.equal(name, "ducktermCodeDownloadLimits");
+    assert.equal(name, "ducktermUpdatesLimits");
     return { doc: (id: string): Reference => ({ path: `${name}/${id}` }) };
   }
   async runTransaction<T>(callback: (transaction: {
@@ -62,7 +62,7 @@ class FakeFirestore {
 }
 
 function request(ip: string | null = "192.0.2.10", other: Record<string, string> = {}): Request {
-  return new Request("https://duckterm.utsava.xyz/api/code-download", { headers: { ...(ip === null ? {} : { "x-vercel-forwarded-for": ip }), ...other } });
+  return new Request("https://duckteams.utsava.dev/api/updates-subscription", { headers: { ...(ip === null ? {} : { "x-vercel-forwarded-for": ip }), ...other } });
 }
 function fixture() {
   const database = new FakeFirestore();
@@ -135,7 +135,7 @@ test("IP hourly limit is atomic across distinct email addresses", async () => {
 test("only a single valid Vercel IP is trusted and other forwarding headers cannot substitute", async () => {
   const f = fixture();
   for (const ip of [null, "", "unknown", "192.0.2.1, 192.0.2.2", "192.0.2.1:443", "[2001:db8::1]", "2001:db8::1%en0", "999.2.3.4"]) {
-    await assert.rejects(f.limit(request(ip, { "x-forwarded-for": "192.0.2.1", forwarded: "for=192.0.2.1", "x-real-ip": "192.0.2.1" }), "ada@business.dev"), error => error instanceof DownloadStageError && error.stage === "trusted_ip");
+    await assert.rejects(f.limit(request(ip, { "x-forwarded-for": "192.0.2.1", forwarded: "for=192.0.2.1", "x-real-ip": "192.0.2.1" }), "ada@business.dev"), error => error instanceof StageError && error.stage === "trusted_ip");
   }
   assert.equal(f.database.calls, 0);
   for (let index = 0; index < 6; index++) {
@@ -194,14 +194,14 @@ test("IPv4-mapped IPv6 spellings retain the plain IPv4 quota identity", async ()
 
 test("global rolling daily cap holds across independent instances and resets only as reservations expire", async () => {
   const f = fixture();
-  const results = await Promise.all(Array.from({ length: 110 }, (_, index) => f.newLimiter()(request(`192.0.2.${index + 1}`), `person${index}@business.dev`)));
-  assert.equal(results.filter(result => result.allowed).length, 100);
-  assert.equal(f.database.writes, 300);
-  assert.equal(history(f.database, "global")[0].reservations.length, 100);
+  const results = await Promise.all(Array.from({ length: 210 }, (_, index) => f.newLimiter()(request(`192.0.2.${index + 1}`), `person${index}@business.dev`)));
+  assert.equal(results.filter(result => result.allowed).length, 200);
+  assert.equal(f.database.writes, 600);
+  assert.equal(history(f.database, "global")[0].reservations.length, 200);
   assert.deepEqual(results.at(-1), { allowed: false, retryAfterSeconds: 86400 });
   f.at(START + DAY - 1);
   assert.deepEqual(await f.limit(request("203.0.113.1"), "new@business.dev"), { allowed: false, retryAfterSeconds: 1 });
-  assert.equal(f.database.writes, 300);
+  assert.equal(f.database.writes, 600);
   f.at(START + DAY);
   assert.equal((await f.limit(request("203.0.113.1"), "new@business.dev")).allowed, true);
   assert.deepEqual(history(f.database, "global")[0].reservations, [START + DAY]);
@@ -211,13 +211,13 @@ test("Firestore stores domain-separated HMAC IDs and timestamp-only state with c
   const f = fixture();
   await f.limit(request(), "Ada.Lovelace+Pilot@gmail.com");
   for (const [path, value] of f.database.rows) {
-    assert.match(path, /^ducktermCodeDownloadLimits\/(email|ip|global)-[0-9a-f]{64}$/);
+    assert.match(path, /^ducktermUpdatesLimits\/(email|ip|global)-[0-9a-f]{64}$/);
     assert.deepEqual(Object.keys(value).sort(), ["expireAt", "reservations", "version"]);
     assert.ok(value.expireAt instanceof Timestamp);
     assert.equal(value.expireAt.toMillis(), START + (path.includes("/ip-") ? HOUR : DAY));
   }
   const expectedEmail = createHmac("sha256", SECRET).update("email\0adalovelace@gmail.com").digest("hex");
-  assert.ok(f.database.rows.has(`ducktermCodeDownloadLimits/email-${expectedEmail}`));
+  assert.ok(f.database.rows.has(`ducktermUpdatesLimits/email-${expectedEmail}`));
   const serialized = JSON.stringify([...f.database.rows]);
   for (const privateValue of ["Ada", "Lovelace", "gmail.com", "192.0.2.10", SECRET]) assert.ok(!serialized.includes(privateValue));
   // TTL cleanup need not have run: stale rows are replaced, not trusted forever.
