@@ -305,3 +305,79 @@
   .ed-updates-fields input { font-size: 16px; }
   .ed-updates-fields .ed-primary { justify-content: center; }
 }
+
+/* Mono lab: the desktop app's dark tokens (duckterm web/src/theme.css).
+   Neutral greys, square corners, hairlines in place of filled cards,
+   uppercase mono labels, and colour only where it carries meaning. */
+.ed-page {
+  --ed-bg: #101010;
+  --ed-panel: #151515;
+  --ed-raise: #222222;
+  --ed-line: #2c2c2c;
+  --ed-fg: #e7e7e7;
+  --ed-body: rgba(255,255,255,.83);
+  --ed-muted: rgba(255,255,255,.64);
+  --ed-dim: rgba(255,255,255,.46);
+  --ed-accent: #ffffff;
+  --ed-ui: var(--font-geist), "Inter", -apple-system, system-ui, sans-serif;
+  --ed-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--ed-ui);
+  letter-spacing: 0;
+}
+.ed-page *, .ed-page *::before, .ed-page *::after { border-radius: 0 !important; }
+.ed-page button, .ed-updates-fields input { font-family: var(--ed-ui); }
+.ed-edition-heading, .ed-kicker, .ed-tab-purpose, .ed-cap-label, .ed-foundation p, .ed-table thead th:first-child,
+.ed-tools p, .ed-updates-form label, .ed-scope [data-state], .ed-cell-text, .ed-maker, .policy-date, .ed-duck-toggle, .ed-install-steps li::marker {
+  font-family: var(--ed-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 400;
+}
+.ed-kicker span { padding: 0 6px; }
+.ed-video-controls, .ed-install code { font-family: var(--ed-mono); }
+.ed-video-controls { letter-spacing: .04em; text-transform: uppercase; }
+
+.ed-brand { font-weight: 600; letter-spacing: -.02em; }
+.ed-motto { font-weight: 500; letter-spacing: -.035em; }
+.ed-motto span { color: var(--ed-dim); }
+.ed-page h1 { font-weight: 500; letter-spacing: -.04em; }
+.ed-page h2 { font-weight: 500; letter-spacing: -.02em; }
+.ed-lead { letter-spacing: -.01em; color: var(--ed-body); }
+.ed-install-steps h3 { font-weight: 500; }
+
+/* Edition tabs: a joined strip; the selected one is raised grey with a white edge. */
+.ed-selector { gap: 0; border: 1px solid var(--ed-line); }
+.ed-selector button { background: transparent; box-shadow: none; border-top: 2px solid transparent; transition: none; }
+.ed-selector button + button { border-left: 1px solid var(--ed-line); }
+.ed-selector button:hover { background: var(--ed-panel); }
+.ed-selector button[aria-selected=true] { background: var(--ed-raise); box-shadow: none; border-top-color: var(--ed-fg); }
+.ed-selector button[aria-selected=true] .ed-tab-name::after { content: none; }
+.ed-tab-name { font-weight: 500; letter-spacing: -.02em; }
+
+.ed-primary { font-weight: 500; }
+.ed-primary:hover { background: #ffffff; }
+.ed-primary:disabled { background: var(--ed-raise); color: var(--ed-muted)!important; }
+
+/* Hairlines, not filled cards. */
+.ed-foundation, .ed-companion { background: transparent; border: 1px solid var(--ed-line); }
+.ed-phone { color: var(--ed-muted); }
+.ed-table { border-collapse: collapse; border-spacing: 0; }
+.ed-table tbody tr { border-bottom: 1px solid var(--ed-line); }
+.ed-table tbody tr:nth-child(even) { background: none; }
+.ed-table tbody tr:nth-child(even) th:first-child { padding-left: 0; }
+.ed-col-selected { background: rgba(255,255,255,.035); }
+.ed-table thead button { font-weight: 500; color: var(--ed-muted); }
+.ed-table thead button:hover, .ed-table thead th[data-selected=true] button { color: var(--ed-fg); }
+.ed-check { color: var(--ed-fg); }
+.ed-no { color: var(--ed-dim); }
+.ed-scope [data-state=Coming], .ed-cell-text { color: var(--ed-muted); }
+.ed-scope [data-state=Included] { color: var(--ed-fg); }
+
+.ed-demo, .ed-demo video, .ed-demo:fullscreen { background: #0b0b0b; }
+.ed-video-progress { background: var(--ed-line); }
+.ed-video-progress div { background: var(--ed-fg); }
+.ed-text-link span { color: var(--ed-muted); }
+.ed-install pre, .ed-updates-fields input { background: var(--ed-panel); }
+.ed-updates-fields input { font-size: 14px; }
+.ed-updates-status { color: var(--ed-body); }
+.ed-tools > div { color: var(--ed-body); }
+@media (max-width: 620px) {
+  .ed-edition-heading, .ed-kicker, .ed-tab-purpose { font-size: 10px; }
+}
