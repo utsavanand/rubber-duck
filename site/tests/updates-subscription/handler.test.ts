@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { createSubscriptionHandler, type SubscriptionDependencies } from "../../lib/updates-subscription/handler.ts";
 import { StageError, type FailureEvent } from "../../lib/updates-subscription/diagnostics.ts";
 
-const ORIGIN = "https://duckterm.dev";
+const ORIGIN = "https://duckteams.utsava.dev";
 const URL_ = `${ORIGIN}/api/updates-subscription`;
 const EMAIL = "Ada+Code@gmail.com";
 const ID = "3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b";

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readSubscriptionConfig, readSiteOrigin } from "../../lib/updates-subscription/config.ts";
 
-const ORIGIN = "https://duckterm.dev";
+const ORIGIN = "https://duckteams.utsava.dev";
 const DEPLOYMENT_HOST = "rubber-duck-ab12cd345-utsavs-projects-b9d729c7.vercel.app";
 const env = {
   VERCEL_ENV: "production", UPDATES_SUBSCRIPTION_ENABLED: "true",
@@ -53,7 +53,7 @@ test("download config rejects arbitrary origins, mismatched Google identities an
     { GCP_PROJECT_NUMBER: "1234/../../" }, { GCP_FIRESTORE_DATABASE: "(default)" },
     { CODE_DOWNLOAD_RATE_SECRET: "short" }, { GCP_PROJECT_ID: " test-downloads" },
   ]) assert.equal(readSubscriptionConfig({ ...env, ...change }), null);
-  for (const CODE_DOWNLOAD_ORIGIN of ["", "https://duckterm.dev/", "https://duckterm.dev.attacker.invalid", "http://duckterm.dev", "null"]) assert.equal(readSiteOrigin({ CODE_DOWNLOAD_ORIGIN }), null);
+  for (const CODE_DOWNLOAD_ORIGIN of ["", "https://duckteams.utsava.dev/", "https://duckteams.utsava.dev.attacker.invalid", "http://duckteams.utsava.dev", "null"]) assert.equal(readSiteOrigin({ CODE_DOWNLOAD_ORIGIN }), null);
 });
 
 test("staged production requires explicit deployment mode and its exact immutable server hostname", () => {
@@ -71,7 +71,7 @@ test("staged production requires explicit deployment mode and its exact immutabl
 
 test("staged origin rejects foreign projects, teams, branch aliases and URL syntax tricks", () => {
   for (const VERCEL_URL of [
-    undefined, "", "duckterm.dev", "rubber-duck-nine.vercel.app",
+    undefined, "", "duckteams.utsava.dev", "rubber-duck-nine.vercel.app",
     "rubber-duck-git-main-utsavs-projects-b9d729c7.vercel.app",
     "rubber-duck-ab12cd345-other-team.vercel.app",
     "other-project-ab12cd345-utsavs-projects-b9d729c7.vercel.app",

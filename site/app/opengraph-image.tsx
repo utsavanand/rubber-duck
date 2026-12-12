@@ -81,7 +81,7 @@ export default function Image() {
           fontWeight: 600,
         }}
       >
-        duckterm.dev
+        duckteams.utsava.dev
       </div>
     </div>,
     size,
