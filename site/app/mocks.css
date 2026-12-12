@@ -1,0 +1,65 @@
+/* Three layouts for review. Tokens come from editions.css, rows and panel from quiet.css. */
+.m-motto { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -.04em; font-weight: 500; margin: 0; }
+.m-motto span { display: block; color: var(--ed-dim); }
+.m-name { font-size: 26px; font-weight: 500; letter-spacing: -.02em; margin: 8px 0 14px; }
+.m-lead { font-size: 19px; line-height: 1.4; letter-spacing: -.01em; color: var(--ed-fg); margin: 0 0 10px; }
+.m-lead span { display: block; }
+.m-line { font-size: 14px; line-height: 1.55; color: var(--ed-muted); margin: 0 0 22px; max-width: 44ch; }
+.m-note { margin-top: 12px; text-transform: none; letter-spacing: .02em; }
+.m-mockbar { position: fixed; left: 16px; bottom: 16px; z-index: 19; display: flex; gap: 14px; padding: 8px 12px; background: var(--ed-raise); border: 1px solid var(--ed-line); font-family: var(--ed-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-dim); }
+.m-mockbar a[aria-current] { color: var(--ed-fg); text-decoration: underline; text-underline-offset: 4px; }
+
+/* A: one framed figure, two editions joined beneath it (Ghostty, Warp's fig. labels). */
+.ma-hero { text-align: center; padding: clamp(48px, 9vh, 96px) 0 40px; }
+.ma-frame { max-width: 880px; margin: 0 auto; border: 1px solid var(--ed-line); }
+.ma-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; height: 44px; border-bottom: 1px solid var(--ed-line); }
+.ma-bar .q-link { padding: 4px 0; font-size: 13px; }
+.m-a .ma-frame .ed-duck-scene { width: 52%; max-width: 400px; margin: 28px auto 6px; }
+.ma-editions { display: grid; grid-template-columns: 1fr 1fr; max-width: 880px; margin: 0 auto 72px; border: 1px solid var(--ed-line); border-top: 0; }
+.ma-editions > section { padding: 28px 28px 32px; }
+.ma-editions > section + section { border-left: 1px solid var(--ed-line); }
+
+/* B: copy left; ducks on a dot grid with annotated callouts (Prime Intellect). */
+.mb-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 6%; align-items: center; padding: clamp(40px, 8vh, 88px) 0 72px; }
+.mb-tabs { display: flex; margin: 36px 0 26px; border: 1px solid var(--ed-line); width: fit-content; }
+.mb-tabs button { display: grid; gap: 2px; text-align: left; padding: 12px 18px; background: none; border: 0; border-top: 2px solid transparent; color: var(--ed-muted); font-size: 16px; cursor: pointer; }
+.mb-tabs button + button { border-left: 1px solid var(--ed-line); }
+.mb-tabs button[aria-pressed=true] { background: var(--ed-raise); color: var(--ed-fg); border-top-color: var(--ed-fg); }
+.mb-tabs .q-label { font-size: 10px; }
+.mb-art { position: relative; aspect-ratio: 1 / .92; background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px); background-size: 18px 18px; }
+.mb-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mb-lines line { stroke: rgba(255,255,255,.22); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.m-b .mb-art .ed-duck-scene { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%); width: 66%; max-width: none; }
+.mb-note { position: absolute; background: var(--ed-bg); border: 0; padding: 4px 0; font-family: var(--ed-mono); font-size: 11px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--ed-dim); cursor: pointer; }
+.mb-note:hover, .mb-note[aria-pressed=true] { color: var(--ed-fg); }
+.mb-tl { left: 0; top: 4%; }
+.mb-br { right: 0; bottom: 4%; text-align: right; }
+.mb-tr { right: 0; top: 4%; color: var(--ed-fg); }
+
+/* C: the two editions as two equal product cards (OpenCode). */
+.mc-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding: clamp(48px, 9vh, 96px) 0 40px; }
+.mc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 72px; }
+.mc-art { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--ed-panel); border: 1px solid var(--ed-line); overflow: hidden; }
+.m-c .mc-art .ed-duck-scene { width: 62%; max-width: none; margin: 0; }
+.mc-still { width: 62%; }
+.mc-name { font-family: var(--ed-mono); font-size: 17px; letter-spacing: 0; margin: 20px 0 2px; }
+.mc-purpose { margin-bottom: 16px; }
+
+@media (max-width: 760px) {
+  .ma-editions, .mc-cards, .mb-hero { grid-template-columns: 1fr; }
+  .ma-editions > section + section { border-left: 0; border-top: 1px solid var(--ed-line); }
+  .ma-editions > section { padding: 22px 18px 26px; }
+  .m-a .ma-frame .ed-duck-scene { width: 78%; }
+  .mb-art { margin-top: 12px; }
+  .mb-tabs { width: 100%; }
+  .mb-tabs button { flex: 1; }
+  .m-lead { font-size: 17px; }
+  .m-mockbar { left: 8px; bottom: 8px; }
+}
+/* globals.css gives every nav a fixed height and a bottom rule. */
+.m-mockbar { height: auto; border-bottom: 1px solid var(--ed-line); }
+.m-b .m-motto { font-size: clamp(32px, 3.6vw, 48px); }
+@media (max-width: 760px) {
+  .ma-hero { text-align: left; padding-top: 36px; }
+  .m-motto, .m-b .m-motto { font-size: 32px; }
+}

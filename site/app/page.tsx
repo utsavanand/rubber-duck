@@ -1,5 +1,5 @@
-import QuietLanding from "./QuietLanding";
+import MockLanding from "./MockLanding";
 
 export default function Home() {
-  return <QuietLanding />;
+  return <MockLanding variant="a"/>;
 }
