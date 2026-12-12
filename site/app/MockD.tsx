@@ -12,8 +12,8 @@ import "./mocks.css";
 const download = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip";
 const guide = "https://github.com/utsavanand/duckterm#install";
 const editions = [
-  { id: "duckteams", name: "DuckTeams", purpose: "Agents and code review", lead: ["Run coding agents side by side,", "and review what they change."], note: "Download, unzip, open." },
-  { id: "duckworks", name: "DuckWorks", purpose: "Agent fleet", lead: ["Run and monitor agents across", "local and remote workspaces."], note: "Same app. Settings → Get DuckWorks." },
+  { id: "duckteams", name: "DuckTeams", purpose: "Agent teams", lead: "Run a team of coding agents that work together.", note: "Download, unzip, open." },
+  { id: "duckworks", name: "DuckWorks", purpose: "Automations", lead: "Agent fleets that work for you, locally and remotely.", note: "Same app. Settings → Get DuckWorks." },
 ];
 // The clips are stand-ins cut from the existing recording until each is recorded.
 const chapters = [
@@ -57,23 +57,23 @@ export default function MockD() {
       <section className="md-page md-hero q-width" data-page={0} aria-label="DuckTeams">
         <header className="q-nav">
           <div className="ed-brand-group"><a href="/" className="ed-brand"><img src="/duckmark.svg" alt="" width="22" height="22"/>DuckTeams</a><a className="ed-maker" href="https://utsava.xyz">Made by Utsav</a></div>
-          <nav aria-label="Site"><a href="https://github.com/utsavanand/duckterm#readme">Docs</a><a href="https://github.com/utsavanand/duckterm">GitHub</a></nav>
+          <nav aria-label="Site"><a href="/pricing">Pricing</a><a href="https://github.com/utsavanand/duckterm#readme">Docs</a><a href="https://github.com/utsavanand/duckterm">GitHub</a></nav>
         </header>
         <h1 className="m-motto md-motto">Your software factory, on Open Stack,<span>with autonomy on a dial.</span></h1>
         <figure className="md-frame">
           <svg className="mb-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <line x1="14" y1="11" x2="40" y2="36"/><line x1="86" y1="11" x2="62" y2="34"/><line x1="86" y1="89" x2="62" y2="66"/>
           </svg>
-          <span className="md-note md-tl">DuckTeams<br/>agents and code review</span>
+          <span className="md-note md-tl">DuckTeams<br/>agent teams</span>
           <button type="button" className="md-note md-tr" onClick={() => go(1)}>See it in action ↓</button>
-          <span className="md-note md-br">DuckWorks<br/>agent fleet</span>
+          <span className="md-note md-br">DuckWorks<br/>automations</span>
           <figcaption className="md-note md-bl">[ fig. 1 — the team ]</figcaption>
           <DuckScene/>
         </figure>
         <div className="md-editions">
           {editions.map(edition => <section key={edition.id} aria-labelledby={`d-${edition.id}`}>
             <h2 id={`d-${edition.id}`} className="md-name">{edition.name}<span className="q-label">{edition.purpose}</span></h2>
-            <p className="md-lead">{edition.lead.map(line => <span key={line}>{line}</span>)}</p>
+            <p className="md-lead">{edition.lead}</p>
             <div className="md-act"><a className="ed-primary" href={download}>Download for Mac</a><span className="q-label">{edition.note}</span></div>
           </section>)}
         </div>

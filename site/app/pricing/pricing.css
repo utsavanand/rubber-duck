@@ -1,0 +1,21 @@
+.mp-main { padding: 40px 0 56px; }
+.m-p .mp-title { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.12; margin-bottom: 28px; }
+.mp-period { display: inline-flex; border: 1px solid var(--ed-line); margin-bottom: 18px; }
+.mp-period button { padding: 6px 14px; background: none; border: 0; color: var(--ed-muted); font-size: 12px; cursor: pointer; }
+.mp-period button + button { border-left: 1px solid var(--ed-line); }
+.mp-period button[aria-pressed=true] { background: var(--ed-raise); color: var(--ed-fg); }
+.mp-plans { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ed-line); }
+.mp-plans > section { display: flex; flex-direction: column; padding: 24px 26px 26px; }
+.mp-plans > section + section { border-left: 1px solid var(--ed-line); }
+.m-p .mp-name { font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin: 8px 0 4px; }
+.mp-price { font-size: 30px; letter-spacing: -.03em; margin: 0 0 18px; }
+.mp-price span { margin-left: 8px; font-size: 13px; letter-spacing: 0; color: var(--ed-muted); }
+.mp-plans ul { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--ed-line); flex: 1; }
+.mp-plans li { padding: 9px 0; border-bottom: 1px solid var(--ed-line); font-size: 14px; color: var(--ed-body); }
+.m-p .mp-cta { align-self: flex-start; min-height: 32px; padding: 6px 12px; font-size: 12px!important; }
+.mp-mock { margin-top: 14px; }
+.m-p .q-nav nav a[aria-current] { color: var(--ed-fg); }
+@media (max-width: 760px) {
+  .mp-plans { grid-template-columns: 1fr; }
+  .mp-plans > section + section { border-left: 0; border-top: 1px solid var(--ed-line); }
+}
