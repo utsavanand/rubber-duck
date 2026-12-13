@@ -28,3 +28,5 @@
 .mp-tabs .q-label { font-size: 10px; }
 .mp-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .mp-cta-row .q-label { text-transform: none; letter-spacing: .02em; }
+
+.mp-cta:disabled { opacity: .55; cursor: default; }

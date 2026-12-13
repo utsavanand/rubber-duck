@@ -8,7 +8,6 @@ import "../landing.css";
 import "./pricing.css";
 
 type EditionId = "duckteams" | "duckworks";
-const download = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip";
 // Proposed for the owner's decision; the paid plan has no name yet and no price is committed.
 const editions: Record<EditionId, { name: string; purpose: string; free: string[]; paid: string[]; price: { month: string; week: string } }> = {
   duckteams: {
@@ -18,8 +17,8 @@ const editions: Record<EditionId, { name: string; purpose: string; free: string[
     price: { month: "$10", week: "$3" },
   },
   duckworks: {
-    name: "DuckWorks", purpose: "Automations",
-    free: ["Everything in DuckTeams Free", "Oracle watches your agents", "Remote workspaces on machines you own", "Autopilot while your Mac is on"],
+    name: "DuckWorks", purpose: "Agent fleets",
+    free: ["Everything in DuckTeams Free", "Oracle watches your agents", "Remote workspaces on machines you own"],
     paid: ["Everything in DuckWorks Free and DuckTeams Paid", "Cloud machines, 60 hours a month", "Autopilots that run around the clock", "Triggers: GitHub issues, Slack, schedules, webhooks"],
     price: { month: "$20", week: "$6" },
   },
@@ -49,16 +48,16 @@ export default function Pricing() {
           <h2 id="plan-free" className="mp-name">{item.name} Free</h2>
           <p className="mp-price">$0</p>
           <ul>{item.free.map(line => <li key={line}>{line}</li>)}</ul>
-          <a className="ed-primary mp-cta" href={download}>Download for Mac</a>
+          <a className="ed-primary mp-cta" data-download={`${item.name}-macos-arm64.dmg`} href={`https://github.com/utsavanand/duckterm/releases/latest/download/${item.name}-macos-arm64.dmg`}>Download {item.name}</a>
         </section>
         <section aria-labelledby="plan-paid">
           <h2 id="plan-paid" className="mp-name">{item.name} Paid</h2>
           <p className="mp-price">{item.price[period]}<span>{period === "month" ? "per month" : "per week"}</span></p>
           <ul>{item.paid.map(line => <li key={line}>{line}</li>)}</ul>
-          <div className="mp-cta-row"><a className="ed-primary mp-cta" href={download}>Download for Mac</a><span className="q-label">Then subscribe in Settings</span></div>
+          <div className="mp-cta-row"><button className="ed-primary mp-cta" disabled>Coming later</button><span className="q-label">Cloud plans are not available yet</span></div>
         </section>
       </div>
-      <p className="q-label mp-mock">Prices are not final</p>
+      <p className="q-label mp-mock">Two separate apps. Paid features and prices shown here are proposals, not available to purchase.</p>
     </main>
     <footer className="q-width q-footer"><span>Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a></span><DownloadPolicyLinks/></footer>
   </div>;
