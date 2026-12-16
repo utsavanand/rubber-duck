@@ -1,6 +1,6 @@
 import { checkBotId } from "botid/server";
 
-export async function verifyDownloadVisitor() {
+export async function verifyVisitor() {
   // BotID reads edge headers from Vercel's request context. Use that same
   // source: its missing-challenge warning otherwise includes an untrusted
   // method header. Do not call the SDK for a request with no challenge.

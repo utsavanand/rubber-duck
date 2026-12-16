@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { validateEmail } from "../../lib/code-download/email.ts";
+import { validateEmail } from "../../lib/updates-subscription/email.ts";
 
 test("accepts real-provider/custom addresses, plus tags and the local part test", () => {
   for (const address of ["Ada+code@gmail.com", "person@icloud.com", "test@gmail.com", "test@small-studio.dev", "first.last@sub.business.co.uk", "a@notmailinator.com"]) {

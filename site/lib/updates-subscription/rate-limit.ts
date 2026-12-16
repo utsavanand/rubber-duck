@@ -2,16 +2,16 @@ import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { Timestamp, type Firestore } from "@google-cloud/firestore";
 import { validateEmail } from "./email.ts";
-import { DownloadStageError } from "./diagnostics.ts";
+import { StageError } from "./diagnostics.ts";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
-const COLLECTION = "ducktermCodeDownloadLimits";
+const COLLECTION = "ducktermUpdatesLimits";
 const POLICIES = [
   { kind: "email", limit: 3, window: DAY },
   { kind: "ip", limit: 5, window: HOUR },
-  { kind: "global", limit: 100, window: DAY },
+  { kind: "global", limit: 200, window: DAY },
 ] as const;
 
 type Decision = { allowed: boolean; retryAfterSeconds?: number };
@@ -46,7 +46,7 @@ function emailIdentity(email: string): string {
     local = local.split("+", 1)[0].replaceAll(".", "");
     domain = "gmail.com";
   }
-  // This identity is only hashed for limiting. A download record retains the
+  // This identity is only hashed for limiting. The subscriber record retains the
   // submitted address, including case, dots and plus tags.
   return `${local}@${domain}`;
 }
@@ -69,7 +69,7 @@ export function createRateLimiter(config: { hmacSecret: string }, database: Fire
     const identity = emailIdentity(email);
     let ip: string;
     try { ip = clientIP(request); }
-    catch (error) { throw new DownloadStageError("trusted_ip", error); }
+    catch (error) { throw new StageError("trusted_ip", error); }
     const identities = [identity, ip, "all"];
     const references = POLICIES.map((policy, index) => database.collection(COLLECTION).doc(key(policy.kind, identities[index])));
     return database.runTransaction(async transaction => {
@@ -84,7 +84,7 @@ export function createRateLimiter(config: { hmacSecret: string }, database: Fire
         if (histories[index].length >= policy.limit) wait = Math.max(wait, histories[index][0] + policy.window - now);
       });
       if (wait > 0) return { allowed: false, retryAfterSeconds: Math.ceil(wait / 1000) };
-      // At most 3 + 5 + 100 timestamps: exact rolling limits without unbounded
+      // At most 3 + 5 + 200 timestamps: exact rolling limits without unbounded
       // histories or fixed-window boundary bursts. A reservation counts before
       // DNS and recording; failed requests must not reopen the abuse budget.
       POLICIES.forEach((policy, index) => transaction.set(references[index], {

@@ -28,13 +28,11 @@
 .ed-nav-links { display: flex; gap: 28px; align-items: center; font-size: 13px; letter-spacing: 0; color: var(--ed-muted); }
 .ed-top { padding-top: 20px; }
 .ed-edition-heading { font-size: 12px; color: var(--ed-muted); margin-bottom: 12px; }
-.ed-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: none; }
+.ed-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: none; }
 .ed-selector button { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 0; border-radius: 5px; background: #1b1c19; box-shadow: inset 0 0 0 1px #30312c; color: var(--ed-muted); padding: 22px 24px; cursor: pointer; transition: background .15s ease, color .15s ease; }
 .ed-selector button:hover { color: var(--ed-fg); background: #23241e; }
 .ed-selector button[aria-selected=true] { color: var(--ed-fg); background: rgba(var(--ed-tab-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--ed-tab-rgb), .35); }
-#tab-lite { --ed-tab-rgb: 235,198,101; }
-#tab-code { --ed-tab-rgb: 235,198,101; }
-#tab-full { --ed-tab-rgb: 235,198,101; }
+.ed-selector button { --ed-tab-rgb: 235,198,101; }
 .ed-tab-name { display: flex; align-items: center; gap: 9px; font-size: 24px; line-height: 1.2; letter-spacing: -.5px; }
 .ed-selector button[aria-selected=true] .ed-tab-name::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgb(var(--ed-tab-rgb)); }
 .ed-tab-purpose { font-size: 12px; color: var(--ed-muted); letter-spacing: 0; }
@@ -142,9 +140,6 @@
   .ed-top { padding-top: 24px; }
   .ed-selector { gap: 4px; }
   .ed-selector button { padding: 13px 12px; }
-  #tab-lite { --ed-tab-rgb: 235,198,101; }
-#tab-code { --ed-tab-rgb: 235,198,101; }
-#tab-full { --ed-tab-rgb: 235,198,101; }
 .ed-tab-name { font-size: 19px; }
   .ed-tab-purpose { font-size: 11px; }
   .ed-edition-panel { display: block; min-height: 0; padding: 38px 0 42px; }
@@ -278,24 +273,8 @@
 .ed-install code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .ed-install a, .ed-availability a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Code download access and the Code/Full AI note. */
-.ed-code-form { max-width: 510px; }
-.ed-code-form label { display: block; margin-bottom: 7px; color: var(--ed-fg); font-size: 12px; letter-spacing: 0; }
-.ed-code-fields { display: flex; gap: 8px; }
-.ed-code-fields input { min-width: 0; flex: 1; min-height: 44px; padding: 10px 12px; border: 1px solid var(--ed-line); border-radius: 0; background: var(--ed-panel); color: var(--ed-fg); font: 14px Arial, Helvetica, sans-serif; }
-.ed-code-fields input::placeholder { color: var(--ed-muted); }
-.ed-code-fields input:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 3px; }
-.ed-code-fields .ed-primary { border-radius: 0; white-space: nowrap; padding-inline: 14px; }
-.ed-code-status { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--ed-accent); }
-.ed-code-status:empty { display: none; }
+/* The note on which login AI analysis uses. */
 .ed-ai-note { max-width: 475px; margin: 20px 0 0; font-size: 12px; line-height: 1.7; color: var(--ed-muted); letter-spacing: 0; }
-@media(max-width:620px) {
-  .ed-code-fields { flex-direction: column; }
-  .ed-code-fields input { font-size: 16px; }
-  .ed-code-fields .ed-primary { justify-content: center; }
-}
-
-.ed-code-honeypot { display: none; }
 
 /* Download email policies share the existing footer's license area. */
 .policy-footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; justify-content: flex-end; }
@@ -308,4 +287,98 @@
 
 /* Private review: existing layout with crisp action edges. */
 .ed-selector button, .ed-primary { border-radius: 0; }
-.ed-download-result { margin-top: 12px; border-radius: 0; }
+.ed-scope { list-style: none; max-width: 475px; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--ed-line); }
+.ed-scope li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--ed-line); font-size: 13px; color: var(--ed-fg); }
+.ed-scope [data-state] { color: var(--ed-muted); }
+.ed-scope [data-state=Coming], .ed-cell-text { color: var(--ed-accent); }
+.ed-updates-form { max-width: 510px; margin-top: 22px; }
+.ed-updates-form label { display: block; margin-bottom: 7px; color: var(--ed-fg); font-size: 12px; letter-spacing: 0; }
+.ed-updates-fields { display: flex; gap: 8px; }
+.ed-updates-fields input { min-width: 0; flex: 1; min-height: 44px; padding: 10px 12px; border: 1px solid var(--ed-line); border-radius: 0; background: var(--ed-panel); color: var(--ed-fg); font: 14px Arial, Helvetica, sans-serif; }
+.ed-updates-fields input::placeholder { color: var(--ed-muted); }
+.ed-updates-fields input:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 3px; }
+.ed-updates-fields .ed-primary { white-space: nowrap; padding-inline: 14px; }
+.ed-updates-status { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--ed-accent); }
+.ed-updates-status:empty { display: none; }
+@media (max-width: 560px) {
+  .ed-updates-fields { flex-direction: column; }
+  .ed-updates-fields input { font-size: 16px; }
+  .ed-updates-fields .ed-primary { justify-content: center; }
+}
+
+/* Mono lab: the desktop app's dark tokens (duckterm web/src/theme.css).
+   Neutral greys, square corners, hairlines in place of filled cards,
+   uppercase mono labels, and colour only where it carries meaning. */
+.ed-page {
+  --ed-bg: #101010;
+  --ed-panel: #151515;
+  --ed-raise: #222222;
+  --ed-line: #2c2c2c;
+  --ed-fg: #e7e7e7;
+  --ed-body: rgba(255,255,255,.83);
+  --ed-muted: rgba(255,255,255,.64);
+  --ed-dim: rgba(255,255,255,.46);
+  --ed-accent: #ffffff;
+  --ed-ui: var(--font-geist), "Inter", -apple-system, system-ui, sans-serif;
+  --ed-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--ed-ui);
+  letter-spacing: 0;
+}
+.ed-page *, .ed-page *::before, .ed-page *::after { border-radius: 0 !important; }
+.ed-page button, .ed-updates-fields input { font-family: var(--ed-ui); }
+.ed-edition-heading, .ed-kicker, .ed-tab-purpose, .ed-cap-label, .ed-foundation p, .ed-table thead th:first-child,
+.ed-tools p, .ed-updates-form label, .ed-scope [data-state], .ed-cell-text, .ed-maker, .policy-date, .ed-duck-toggle, .ed-install-steps li::marker {
+  font-family: var(--ed-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 400;
+}
+.ed-kicker span { padding: 0 6px; }
+.ed-video-controls, .ed-install code { font-family: var(--ed-mono); }
+.ed-video-controls { letter-spacing: .04em; text-transform: uppercase; }
+
+.ed-brand { font-weight: 600; letter-spacing: -.02em; }
+.ed-motto { font-weight: 500; letter-spacing: -.035em; }
+.ed-motto span { color: var(--ed-dim); }
+.ed-page h1 { font-weight: 500; letter-spacing: -.04em; }
+.ed-page h2 { font-weight: 500; letter-spacing: -.02em; }
+.ed-lead { letter-spacing: -.01em; color: var(--ed-body); }
+.ed-install-steps h3 { font-weight: 500; }
+
+/* Edition tabs: a joined strip; the selected one is raised grey with a white edge. */
+.ed-selector { gap: 0; border: 1px solid var(--ed-line); }
+.ed-selector button { background: transparent; box-shadow: none; border-top: 2px solid transparent; transition: none; }
+.ed-selector button + button { border-left: 1px solid var(--ed-line); }
+.ed-selector button:hover { background: var(--ed-panel); }
+.ed-selector button[aria-selected=true] { background: var(--ed-raise); box-shadow: none; border-top-color: var(--ed-fg); }
+.ed-selector button[aria-selected=true] .ed-tab-name::after { content: none; }
+.ed-tab-name { font-weight: 500; letter-spacing: -.02em; }
+
+/* Owner 2026-12-12: the download button takes the ducks' yellow, muted, not white. */
+.ed-primary { font-weight: 500; background: #e3bd55; color: #141414!important; }
+.ed-primary:hover { background: #edc962; color: #141414!important; }
+.ed-primary:disabled { background: var(--ed-raise); color: var(--ed-muted)!important; }
+
+/* Hairlines, not filled cards. */
+.ed-foundation, .ed-companion { background: transparent; border: 1px solid var(--ed-line); }
+.ed-phone { color: var(--ed-muted); }
+.ed-table { border-collapse: collapse; border-spacing: 0; }
+.ed-table tbody tr { border-bottom: 1px solid var(--ed-line); }
+.ed-table tbody tr:nth-child(even) { background: none; }
+.ed-table tbody tr:nth-child(even) th:first-child { padding-left: 0; }
+.ed-col-selected { background: rgba(255,255,255,.035); }
+.ed-table thead button { font-weight: 500; color: var(--ed-muted); }
+.ed-table thead button:hover, .ed-table thead th[data-selected=true] button { color: var(--ed-fg); }
+.ed-check { color: var(--ed-fg); }
+.ed-no { color: var(--ed-dim); }
+.ed-scope [data-state=Coming], .ed-cell-text { color: var(--ed-muted); }
+.ed-scope [data-state=Included] { color: var(--ed-fg); }
+
+.ed-demo, .ed-demo video, .ed-demo:fullscreen { background: #0b0b0b; }
+.ed-video-progress { background: var(--ed-line); }
+.ed-video-progress div { background: var(--ed-fg); }
+.ed-text-link span { color: var(--ed-muted); }
+.ed-install pre, .ed-updates-fields input { background: var(--ed-panel); }
+.ed-updates-fields input { font-size: 14px; }
+.ed-updates-status { color: var(--ed-body); }
+.ed-tools > div { color: var(--ed-body); }
+@media (max-width: 620px) {
+  .ed-edition-heading, .ed-kicker, .ed-tab-purpose { font-size: 10px; }
+}

@@ -1,10 +1,10 @@
 import { Firestore } from "@google-cloud/firestore";
 import { ExternalAccountClient, GoogleAuth } from "google-auth-library";
 import { getVercelOidcToken } from "@vercel/oidc";
-import type { DownloadConfig } from "./config.ts";
-import { DownloadStageError } from "./diagnostics.ts";
+import type { SubscriptionConfig } from "./config.ts";
+import { StageError } from "./diagnostics.ts";
 
-export function createGoogleServices(config: DownloadConfig) {
+export function createGoogleServices(config: SubscriptionConfig) {
   const audience = `//iam.googleapis.com/projects/${config.projectNumber}/locations/global/workloadIdentityPools/${config.pool}/providers/${config.provider}`;
   // The pool's IAM binding must restrict this to this Vercel project's
   // production subject. No service-account key or ambient local auth fallback.
@@ -18,12 +18,12 @@ export function createGoogleServices(config: DownloadConfig) {
     // separately match the platform-issued token: https://vercel.com/TEAM_SLUG.
     subject_token_supplier: { getSubjectToken: async () => {
       try { return await getVercelOidcToken(); }
-      catch (error) { throw new DownloadStageError("oidc", error); }
+      catch (error) { throw new StageError("oidc", error); }
     } },
     scopes: ["https://www.googleapis.com/auth/cloud-platform"],
     transporterOptions: { timeout: 4000, retry: false },
   });
-  if (!client) throw new Error("Download authentication is unavailable");
+  if (!client) throw new Error("Subscription authentication is unavailable");
   const auth = new GoogleAuth({ authClient: client, projectId: config.projectId });
   return {
     database: new Firestore({ projectId: config.projectId, databaseId: config.database, auth, preferRest: true }),

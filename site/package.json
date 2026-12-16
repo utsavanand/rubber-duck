@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "next lint",
-    "test:downloads": "node --experimental-strip-types --test tests/code-download/*.test.ts",
-    "test:built-downloads": "node --test tests/built/code-download.test.cjs"
+    "test:updates": "node --experimental-strip-types --test tests/updates-subscription/*.test.ts",
+    "test:built-updates": "node --test tests/built/updates-subscription.test.cjs"
   },
   "dependencies": {
     "@google-cloud/firestore": "^9.4.0",

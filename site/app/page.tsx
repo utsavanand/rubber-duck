@@ -1,5 +1,5 @@
-import EditionLanding from "./EditionLanding";
+import Landing from "./Landing";
 
 export default function Home() {
-  return <EditionLanding />;
+  return <Landing/>;
 }

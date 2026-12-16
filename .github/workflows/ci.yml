@@ -50,6 +50,6 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
-      - run: npm run test:downloads
+      - run: npm run test:updates
       - run: npm run build
-      - run: npm run test:built-downloads
+      - run: npm run test:built-updates

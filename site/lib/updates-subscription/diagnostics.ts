@@ -1,33 +1,33 @@
-export type DownloadFailureStage = "trusted_ip" | "oidc" | "rate_limit" | "mailbox" | "bot" | "record";
+export type FailureStage = "trusted_ip" | "oidc" | "rate_limit" | "bot" | "record";
 type GoogleReason = "IAM_PERMISSION_DENIED" | "ACCESS_TOKEN_SCOPE_INSUFFICIENT" | "SERVICE_DISABLED" | "BILLING_DISABLED" | "RATE_LIMIT_EXCEEDED";
-export type DownloadFailureEvent = { stage: DownloadFailureStage; httpStatus?: number; grpcStatus?: number; reason?: GoogleReason };
-export type DownloadFailureReporter = (event: DownloadFailureEvent) => void;
+export type FailureEvent = { stage: FailureStage; httpStatus?: number; grpcStatus?: number; reason?: GoogleReason };
+export type FailureReporter = (event: FailureEvent) => void;
 
-const stages = new Set<DownloadFailureStage>(["trusted_ip", "oidc", "rate_limit", "mailbox", "bot", "record"]);
+const stages = new Set<FailureStage>(["trusted_ip", "oidc", "rate_limit", "bot", "record"]);
 const reasons = new Set<GoogleReason>(["IAM_PERMISSION_DENIED", "ACCESS_TOKEN_SCOPE_INSUFFICIENT", "SERVICE_DISABLED", "BILLING_DISABLED", "RATE_LIMIT_EXCEEDED"]);
-const logFailure: DownloadFailureReporter = event => console.warn("code_download_failure", event);
+const logFailure: FailureReporter = event => console.warn("updates_subscription_failure", event);
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 }
 
 // Preserve a known internal stage through SDK wrappers without exposing the
 // original exception message, request configuration or credentials.
-export class DownloadStageError extends Error {
-  readonly stage: DownloadFailureStage;
-  constructor(stage: DownloadFailureStage, cause: unknown) {
-    super("Download dependency unavailable", { cause });
+export class StageError extends Error {
+  readonly stage: FailureStage;
+  constructor(stage: FailureStage, cause: unknown) {
+    super("Subscription dependency unavailable", { cause });
     this.stage = stage;
   }
 }
 
-export function reportDownloadFailure(stage: DownloadFailureStage, error?: unknown, reporter: DownloadFailureReporter = logFailure): void {
-  const event: DownloadFailureEvent = { stage: stages.has(stage) ? stage : "rate_limit" };
+export function reportStageFailure(stage: FailureStage, error?: unknown, reporter: FailureReporter = logFailure): void {
+  const event: FailureEvent = { stage: stages.has(stage) ? stage : "rate_limit" };
   const seen = new Set<object>();
   try {
     let current = record(error);
     for (let depth = 0; current && depth < 4 && !seen.has(current); depth++) {
       seen.add(current);
-      const knownStage = current instanceof DownloadStageError ? current.stage : undefined;
+      const knownStage = current instanceof StageError ? current.stage : undefined;
       if (knownStage && stages.has(knownStage)) event.stage = knownStage;
       const response = record(current.response);
       for (const status of [current.httpStatusCode, response?.status, current.status]) {
