@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import DownloadPolicyPage from "../DownloadPolicyPage";
 
 const title = "Terms — DuckTeams";
-const description = "Terms for DuckTeams downloads and the optional update emails on this website.";
+const description = "Terms for DuckTeams and DuckWorks downloads and optional update emails on this website.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/download-terms" },
   openGraph: { title, description, type: "website", url: "https://duckteams.utsava.dev/download-terms", siteName: "DuckTeams" },
@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <DownloadPolicyPage title="Terms">
-    <p className="policy-intro">These terms cover DuckTeams’s free downloads and optional update emails, operated by Utsav. They do not replace the desktop software’s license.</p>
+    <p className="policy-intro">These terms cover the free DuckTeams and DuckWorks downloads and optional update emails on this website, operated by Utsav. They do not replace the desktop software’s license.</p>
     <h2>Downloads and software</h2>
-    <p>The download buttons point to public GitHub releases and may change as new releases are published. No email address or account is needed. Providing a download is not a purchase or a promise of support or future features. DuckTeams software remains governed by the <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">repository license</a>.</p>
+    <p>The download buttons point to public GitHub releases and may change as new releases are published. No email address or account is needed. Providing a download is not a purchase or a promise of support or future features. Both apps remain governed by the <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">repository license</a>.</p>
     <h2>Update emails</h2>
     <p>Signing up for update emails is optional. Submit your own email address, or one you have permission to use. Signing up does not create an account or grant private access. You can unsubscribe at any time.</p>
     <p>Use the signup for individual requests. Do not submit addresses in bulk, bypass rate limits, or disrupt the service. We may decline to save a request to prevent abuse.</p>
