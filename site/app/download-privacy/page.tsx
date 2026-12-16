@@ -16,7 +16,7 @@ export default function Page() {
     <p>Downloading DuckTeams or DuckWorks needs no email address and no account. They are separate apps. Each download button is a public GitHub release link.</p>
     <h2>Update emails</h2>
     <p>You can choose to give an email address to receive product update emails on this website. It is optional and is not required to download either app.</p>
-    <p>If you sign up, we store the email address you enter, the signup source and the time. Records from an earlier app signup can also include the app’s version number. These records are kept in Google Cloud Firestore. We use the address only to send product update emails. The signup does not create an account or request access to your Google account, inbox, or contacts.</p>
+    <p>If you sign up, we store the email address you enter, the signup source and the time. When you sign up from an app, we also store the app’s version number. These records are kept in Google Cloud Firestore. We use the address only to send product update emails. The signup does not create an account or request access to your Google account, inbox, or contacts.</p>
     <p>The signup does not collect an install identifier, your computer’s name, your desktop sessions, terminal content, source code, or AI conversations.</p>
     <p>No update email has been sent yet, and no email sending service has been chosen. When one is, this page will name it before the first email goes out.</p>
     <p>We check the address’s format. We do not verify that you own it. If you receive update emails you did not ask for, unsubscribe and they stop.</p>

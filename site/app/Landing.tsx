@@ -60,7 +60,7 @@ export default function Landing() {
             <div className="md-act"><a className="ed-primary" data-download={edition.download} href={`https://github.com/utsavanand/duckterm/releases/latest/download/${edition.download}`}>Download {edition.name}</a><span className="q-label">{edition.note}</span></div>
           </section>)}
         </div>
-        <p className="q-label two-app-note">Two separate apps. Install either or both. Each keeps its own workspace.</p>
+        <p className="q-label two-app-note">Two separate apps. New users can install either or both. Already use DuckTerm? Choose Update &amp; restart in your installed app to keep your sessions.</p>
       </section>
 
       <section className="md-page md-end q-width" data-page={pages.length - 1} aria-label="Details">
@@ -71,7 +71,7 @@ export default function Landing() {
               <tbody>{compare.map(([name, teams, works]) => <tr key={name}><th scope="row">{name}</th><td>{teams ? "✓" : "—"}</td><td>{works ? "✓" : "—"}</td></tr>)}</tbody>
             </table></details></dd></div>
           <div><dt>Install</dt><dd>macOS 13+, Apple silicon. Open the download, then drag the app to Applications. <a href={guide}>Guide</a></dd></div>
-          <div><dt>Already using DuckTerm?</dt><dd>Update from the app. Lite and Code become DuckTeams; Full becomes DuckWorks. Your sessions and workspace stay in place.</dd></div>
+          <div><dt>Already using DuckTerm?</dt><dd>Choose Update &amp; restart in the app. Lite and Code become DuckTeams; Full becomes DuckWorks, and your sessions stay. A fresh download starts a new, empty workspace.</dd></div>
           <div><dt>iPhone</dt><dd>Ducky shows your agents’ status. Invite-only for now.</dd></div>
           <div><dt>Updates</dt><dd><details><summary>Email me updates</summary><UpdatesSignup/></details></dd></div>
         </dl>
