@@ -37,6 +37,6 @@ export default function UpdatesSignup() {
       </div>
     </>}
     <p id="updates-email-status" className="ed-updates-status" role={state === "error" ? "alert" : "status"}>{message}</p>
-    <p id="updates-email-note" className="ed-availability">Used only for DuckTeams update emails. Unsubscribe at any time. <a href="/download-privacy">Privacy</a></p>
+    <p id="updates-email-note" className="ed-availability">Optional. Downloads do not require an email address. Used only for product update emails. Unsubscribe at any time. <a href="/download-privacy">Privacy</a></p>
   </form>;
 }

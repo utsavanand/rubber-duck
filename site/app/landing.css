@@ -15,7 +15,7 @@
 /* One screen per page, snapping like slides; the ducks sit on a dot grid. */
 html:has(.m-d) { scroll-snap-type: y mandatory; }
 .m-d .md-page { min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
-.md-hero { height: 100svh; min-height: 640px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding-bottom: 28px; }
+.md-hero { height: 100svh; min-height: 640px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; padding-bottom: 28px; }
 .m-d .md-motto { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.12; text-align: center; margin: 10px 0 26px; }
 .md-frame { position: relative; min-height: 0; margin: 0; border: 1px solid var(--ed-line); overflow: hidden; background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px); background-size: 18px 18px; background-position: center; }
 .m-d .md-frame .ed-duck-scene { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); height: 72%; width: auto; max-width: none; aspect-ratio: 512 / 360; margin: 0; }
@@ -62,3 +62,14 @@ html:has(.m-d) { scroll-snap-type: y mandatory; }
 /* Owner 2026-12-12: smaller download buttons, one-line leads. */
 .m-d .md-act .ed-primary { min-height: 32px; padding: 6px 12px; font-size: 12px!important; }
 .m-d .md-lead { margin-bottom: 14px; }
+
+/* Keep the two independent downloads and their workspace note readable. */
+.two-app-note { text-align: center; margin: 14px 0 0; text-transform: none; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .q-nav { gap: 16px; min-height: 80px; height: auto; flex-wrap: wrap; padding: 16px 0; }
+  .q-nav nav { gap: 18px; }
+  .md-editions > section { padding: 20px; }
+  .two-app-note { text-align: left; }
+  .q-table { font-size: 12px; }
+  .q-table td, .q-table thead th:not(:first-child) { width: 80px; }
+}

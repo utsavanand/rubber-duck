@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import DownloadPolicyLinks from "./DownloadPolicyLinks";
 import DuckScene from "./DuckScene";
 import UpdatesSignup from "./UpdatesSignup";
@@ -8,18 +8,10 @@ import "./editions.css";
 import "./quiet.css";
 import "./landing.css";
 
-const download = "https://github.com/utsavanand/duckterm/releases/latest/download/DuckTeams-macos-arm64.zip";
 const guide = "https://github.com/utsavanand/duckterm#install";
 const editions = [
-  { id: "duckteams", name: "DuckTeams", purpose: "Agent teams", lead: "Run a team of coding agents that work together.", note: "Download, unzip, open." },
-  { id: "duckworks", name: "DuckWorks", purpose: "Automations", lead: "Agent fleets that work for you, locally and remotely.", note: "Same app. Settings → Get DuckWorks." },
-];
-// The clips are stand-ins cut from the existing recording until each is recorded.
-const chapters = [
-  { title: "Start an agent", line: "Pick a project and a coding agent. It gets its own terminal.", at: 2 },
-  { title: "Agents ask each other", line: "One agent sends a question to another’s inbox and carries on when the answer lands.", at: 12 },
-  { title: "Fork, then merge back", line: "Split an agent to try something. Merge what it learned into the original.", at: 22 },
-  { title: "Review the change", line: "Read the diff and the pull request beside the agent that wrote it.", at: 32 },
+  { id: "duckteams", name: "DuckTeams", purpose: "Agent teams", lead: "Run a team of coding agents that work together.", note: "Free · macOS · Apple silicon", download: "DuckTeams-macos-arm64.dmg" },
+  { id: "duckworks", name: "DuckWorks", purpose: "Agent fleets", lead: "Coordinate your agents with Oracle and remote workspaces.", note: "Free · macOS · Apple silicon", download: "DuckWorks-macos-arm64.dmg" },
 ];
 const compare = [
   ["Terminal, Shell, Messages, folders", true, true],
@@ -28,13 +20,12 @@ const compare = [
   ["Oracle", false, true],
   ["Remote workspaces", false, true],
 ] as const;
-const pages = ["Home", ...chapters.map(chapter => chapter.title), "Details"];
+const pages = ["Home", "Details"];
 
 export default function Landing() {
   const [current, setCurrent] = useState(0);
-  const clips = useRef<(HTMLVideoElement | null)[]>([]);
 
-  // Each page is one screen; the page in view drives the pager and the one clip that plays.
+  // Keep the page navigation aligned with the visible section.
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) setCurrent(Number((entry.target as HTMLElement).dataset.page));
@@ -42,12 +33,6 @@ export default function Landing() {
     document.querySelectorAll("[data-page]").forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    clips.current.forEach((clip, index) => {
-      if (!clip) return;
-      if (current === index + 1) void clip.play().catch(() => {}); else clip.pause();
-    });
-  }, [current]);
   const go = (index: number) => document.querySelector(`[data-page="${index}"]`)?.scrollIntoView({ block: "start" });
 
   return <div className="ed-page q-page m-d">
@@ -64,8 +49,7 @@ export default function Landing() {
             <line x1="14" y1="11" x2="40" y2="36"/><line x1="86" y1="11" x2="62" y2="34"/><line x1="86" y1="89" x2="62" y2="66"/>
           </svg>
           <span className="md-note md-tl">DuckTeams<br/>agent teams</span>
-          <button type="button" className="md-note md-tr" onClick={() => go(1)}>See it in action ↓</button>
-          <span className="md-note md-br">DuckWorks<br/>automations</span>
+          <span className="md-note md-br">DuckWorks<br/>agent fleets</span>
           <figcaption className="md-note md-bl">[ fig. 1 — the team ]</figcaption>
           <DuckScene/>
         </figure>
@@ -73,22 +57,11 @@ export default function Landing() {
           {editions.map(edition => <section key={edition.id} aria-labelledby={`d-${edition.id}`}>
             <h2 id={`d-${edition.id}`} className="md-name">{edition.name}<span className="q-label">{edition.purpose}</span></h2>
             <p className="md-lead">{edition.lead}</p>
-            <div className="md-act"><a className="ed-primary" href={download}>Download for Mac</a><span className="q-label">{edition.note}</span></div>
+            <div className="md-act"><a className="ed-primary" data-download={edition.download} href={`https://github.com/utsavanand/duckterm/releases/latest/download/${edition.download}`}>Download {edition.name}</a><span className="q-label">{edition.note}</span></div>
           </section>)}
         </div>
+        <p className="q-label two-app-note">Two separate apps. New users can install either or both. Already use DuckTerm? Choose Update &amp; restart in your installed app to keep your sessions.</p>
       </section>
-
-      {chapters.map((chapter, index) => <section key={chapter.title} className="md-page md-chapter q-width" data-page={index + 1} aria-labelledby={`chapter-${index}`}>
-        <div>
-          <p className="q-label">{String(index + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}</p>
-          <h2 id={`chapter-${index}`}>{chapter.title}</h2>
-          <p className="q-line">{chapter.line}</p>
-        </div>
-        <figure>
-          <video ref={node => { clips.current[index] = node; }} muted loop playsInline preload="none" poster="/duckterm-dashboard-poster.jpg" src={`/duckterm-dashboard.mp4#t=${chapter.at}`} aria-label={`${chapter.title}: recording of the desktop app`}/>
-          <figcaption className="q-label q-standin">Stand-in recording. Each chapter gets its own clip.</figcaption>
-        </figure>
-      </section>)}
 
       <section className="md-page md-end q-width" data-page={pages.length - 1} aria-label="Details">
         <dl className="q-facts">
@@ -97,7 +70,8 @@ export default function Landing() {
             <table className="q-table"><thead><tr><th scope="col"><span className="ed-sr">Capability</span></th><th scope="col">DuckTeams</th><th scope="col">DuckWorks</th></tr></thead>
               <tbody>{compare.map(([name, teams, works]) => <tr key={name}><th scope="row">{name}</th><td>{teams ? "✓" : "—"}</td><td>{works ? "✓" : "—"}</td></tr>)}</tbody>
             </table></details></dd></div>
-          <div><dt>Install</dt><dd>macOS 13+, Apple silicon. Download, unzip, open. <a href={guide}>Guide</a></dd></div>
+          <div><dt>Install</dt><dd>macOS 13+, Apple silicon. Open the download, then drag the app to Applications. <a href={guide}>Guide</a></dd></div>
+          <div><dt>Already using DuckTerm?</dt><dd>Choose Update &amp; restart in the app. Lite and Code become DuckTeams; Full becomes DuckWorks, and your sessions stay. A fresh download starts a new, empty workspace.</dd></div>
           <div><dt>iPhone</dt><dd>Ducky shows your agents’ status. Invite-only for now.</dd></div>
           <div><dt>Updates</dt><dd><details><summary>Email me updates</summary><UpdatesSignup/></details></dd></div>
         </dl>
