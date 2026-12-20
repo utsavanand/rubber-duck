@@ -5,7 +5,7 @@ const title = "Privacy — DuckTeams";
 const description = "How this website handles DuckTeams and DuckWorks downloads and optional update emails.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/download-privacy" },
-  openGraph: { title, description, type: "website", url: "https://duckteams.utsava.dev/download-privacy", siteName: "DuckTeams" },
+  openGraph: { title, description, type: "website", url: "https://duckworks.utsava.dev/download-privacy", siteName: "DuckTeams" },
   twitter: { card: "summary_large_image", title, description },
 };
 

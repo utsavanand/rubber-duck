@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function DuckScene() {
+export default function DuckScene({ onPlayingChange }: { onPlayingChange?: (playing: boolean) => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(true);
   const [visible, setVisible] = useState(false);
@@ -17,6 +17,9 @@ export default function DuckScene() {
     if (root.current) observer.observe(root.current);
     return () => { preference.removeEventListener("change", change); document.removeEventListener("visibilitychange", page); observer.disconnect(); };
   }, []);
+  useEffect(() => {
+    onPlayingChange?.(!paused && visible && foreground);
+  }, [paused, visible, foreground, onPlayingChange]);
   return <div ref={root} className="ed-duck-scene" data-playing={!paused && visible && foreground}>
     <div className="ed-duck-stage ed-duck-stopmotion" role="img" aria-label="Three soft 3D ducks work together at a laptop: one types, one wears round glasses and watches the screen, and one raises a wing.">
       <div className="ed-duck-sprite" aria-hidden="true"/>
