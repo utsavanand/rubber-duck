@@ -4,6 +4,7 @@ import { useState } from "react";
 import DownloadPolicyLinks from "./DownloadPolicyLinks";
 import DuckScene from "./DuckScene";
 import ChromeField from "./ChromeField";
+import UpdatesSignup from "./UpdatesSignup";
 import "./editions.css";
 import "./quiet.css";
 import "./landing.css";
@@ -42,6 +43,10 @@ export default function Landing() {
           </section>)}
         </div>
         <p className="two-app-note">Already using DuckTerm? Choose Update &amp; restart in the app. Lite and Code become DuckTeams; Full becomes DuckWorks, and your sessions stay. A fresh download starts a new, empty workspace.</p>
+        <details className="md-updates">
+          <summary>Email me updates</summary>
+          <UpdatesSignup/>
+        </details>
         <footer className="q-footer"><span>macOS 13+, Apple silicon · Source available · <a href="https://github.com/utsavanand/duckterm/blob/main/LICENSE">FSL-1.1-MIT</a></span><DownloadPolicyLinks/></footer>
       </section>
     </main>

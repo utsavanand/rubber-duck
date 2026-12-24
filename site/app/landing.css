@@ -64,3 +64,10 @@ html:has(.m-d) { scroll-snap-type: none; }
   .m-d .md-note { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .md-field, .md-metal { display: none; } }
+
+/* Optional updates stay quiet until explicitly expanded. */
+.m-d .md-updates { margin-top: 20px; font-family: var(--ed-mono); font-size: 12px; font-weight: 400; }
+.m-d .md-updates summary { width: fit-content; cursor: pointer; color: var(--ed-muted); }
+.m-d .md-updates summary:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 5px; }
+.m-d .md-updates .ed-updates-form { margin-top: 18px; }
+.m-d .md-updates input, .m-d .md-updates button { font-family: var(--ed-mono); font-weight: 400; }

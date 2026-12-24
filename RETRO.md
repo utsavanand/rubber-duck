@@ -1,3 +1,7 @@
+# Signup preservation during hero redesign — 2026-12-23
+
+A hero redesign removed the optional signup entry point while leaving its component and API intact. Keep an explicit checklist of existing user actions during layout simplification; verify both collapsed and expanded signup on desktop and phone. Restored the existing form under the upgrade note.
+
 # Lessons
 
 ## 2026-12-12 — Website downloads must match the released app model
