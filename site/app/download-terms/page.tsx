@@ -5,7 +5,7 @@ const title = "Terms — DuckTeams";
 const description = "Terms for DuckTeams and DuckWorks downloads and optional update emails on this website.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/download-terms" },
-  openGraph: { title, description, type: "website", url: "https://duckteams.utsava.dev/download-terms", siteName: "DuckTeams" },
+  openGraph: { title, description, type: "website", url: "https://duckworks.utsava.dev/download-terms", siteName: "DuckTeams" },
   twitter: { card: "summary_large_image", title, description },
 };
 
